@@ -2,6 +2,9 @@ name: Block Check
 
 on:
   pull_request:
+  # Required check, so it also runs on the merge queue's merge commit. The
+  # action comments only on pull_request events.
+  merge_group:
   push:
     branches: [main]
 
