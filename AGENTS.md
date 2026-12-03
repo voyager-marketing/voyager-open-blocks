@@ -18,6 +18,7 @@ Working on this repo:
 
 - **Never edit `readme.txt`'s changelog in a feature pull request.** A change a site owner would notice adds one note, `unreleased/<branch-slug>.md`, in the format in [unreleased/README.md](unreleased/README.md). The release pull request runs `npm run changelog:fold`, which moves every note into `readme.txt` and deletes them. Only the release pull request edits the changelog.
 - **The counts in `README.md` and `files` in `package.json` are shared too.** A pull request that changes either says so in its body, so those pull requests merge one at a time: the second updates from `main` after the first lands, and fixes the count or the list there.
+- **`main` merges through a merge queue.** Do not update a branch from `main` because it is behind: the queue runs the required checks on your change on top of `main`. Update only to fix a conflict or a shared spot above. `gh pr merge` adds the pull request to the queue, and a failed check there takes it out again.
 
 ## Lanes
 
