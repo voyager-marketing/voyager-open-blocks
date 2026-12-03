@@ -70,6 +70,7 @@ CI runs the build-drift check, `npm run check`, both linters, PHP lint, `compose
 2. Run the gates above. Add or update the pattern intent, skill or e2e step your change touches, and the docs page that describes it: [README.md](README.md), [readme.txt](readme.txt) or [docs/use-in-your-theme.md](docs/use-in-your-theme.md).
 3. If a site owner would notice the change, add a change note, `unreleased/<branch-slug>.md`, in the format in [unreleased/README.md](unreleased/README.md). Don't edit the `== Changelog ==` section of `readme.txt`: only the release pull request edits it, by folding the notes in. If you change the counts in `README.md` or `files` in `package.json`, say so in the pull request body. Those spots are shared, so such pull requests merge one at a time.
 4. Open a pull request that says what changed and why, and how you checked it. Give it a conventional commit title (`feat: add the icon block`). Merges are squashes, so the title becomes the commit that release-please reads, and CI fails a title that is not one. Types: feat, fix, docs, style, refactor, perf, test, chore, revert. Keep the header to 72 characters.
+5. A maintainer merges it through the merge queue. Your branch does not have to be up to date with `main`: the queue puts your change on top of `main`, runs the required checks on that commit and merges it if they pass. Update from `main` only to fix a conflict.
 
 ## How a release happens
 
