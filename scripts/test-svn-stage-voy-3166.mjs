@@ -34,7 +34,10 @@ function walk( dir ) {
 	} );
 }
 
-/** Build a stored (uncompressed) zip from name/data pairs. */
+/**
+ * Build a stored (uncompressed) zip from name/data pairs.
+ * @param files
+ */
 function makeZip( files ) {
 	const locals = [];
 	const centrals = [];
@@ -111,7 +114,13 @@ test( 'trunk and tags/<version> match, markers are gone, Stable tag equals Versi
 		readme,
 		readFileSync( join( r.out, 'tags', '1.2.3', 'readme.txt' ), 'utf8' )
 	);
-	for ( const dir of [ 'scripts', 'tests', 'src', 'playground', 'node_modules' ] ) {
+	for ( const dir of [
+		'scripts',
+		'tests',
+		'src',
+		'playground',
+		'node_modules',
+	] ) {
 		assert.ok( ! existsSync( join( r.out, 'trunk', dir ) ), dir );
 	}
 	assert.match( r.stdout, /Would commit \d+ files/ );
@@ -136,22 +145,35 @@ test( 'a planted tests/ path makes the stage exit non-zero', () => {
 	];
 	const r = run( files );
 	assert.equal( r.status, 1 );
-	assert.match( r.stderr, /forbidden path voyager-open-blocks\/tests\/leak\.php/ );
+	assert.match(
+		r.stderr,
+		/forbidden path voyager-open-blocks\/tests\/leak\.php/
+	);
 } );
 
 test( 'a Stable tag that differs from Version exits non-zero', () => {
 	const files = fixtureFiles().map( ( [ name, data ] ) =>
 		name.endsWith( '/readme.txt' )
-			? [ name, Buffer.from( data.toString().replace( 'tag: 1.2.3', 'tag: 1.2.4' ) ) ]
+			? [
+					name,
+					Buffer.from(
+						data.toString().replace( 'tag: 1.2.3', 'tag: 1.2.4' )
+					),
+				]
 			: [ name, data ]
 	);
 	const r = run( files );
 	assert.equal( r.status, 1 );
-	assert.match( r.stderr, /Stable tag 1\.2\.4 does not equal Version 1\.2\.3/ );
+	assert.match(
+		r.stderr,
+		/Stable tag 1\.2\.4 does not equal Version 1\.2\.3/
+	);
 } );
 
 test( 'a missing required file exits non-zero', () => {
-	const files = fixtureFiles().filter( ( [ n ] ) => ! n.endsWith( '/LICENSE' ) );
+	const files = fixtureFiles().filter(
+		( [ n ] ) => ! n.endsWith( '/LICENSE' )
+	);
 	const r = run( files );
 	assert.equal( r.status, 1 );
 	assert.match( r.stderr, /zip is missing LICENSE/ );

@@ -78,7 +78,9 @@ export function checkEntries( entries ) {
 		}
 	}
 	for ( const path of REQUIRED ) {
-		if ( ! entries.some( ( e ) => e.startsWith( `${ SLUG }/${ path }` ) ) ) {
+		if (
+			! entries.some( ( e ) => e.startsWith( `${ SLUG }/${ path }` ) )
+		) {
 			problems.push( `zip is missing ${ path }` );
 		}
 	}
@@ -136,7 +138,9 @@ function stage( zip, out, assets ) {
 		if ( unpack.status !== 0 ) {
 			throw new StageError( `unzip failed: ${ unpack.stderr }` );
 		}
-		rmSync( out, { recursive: true, force: true } );
+		if ( existsSync( out ) && readdirSync( out ).length ) {
+			throw new StageError( `${ out } is not empty, give a new folder` );
+		}
 		const trunk = join( out, 'trunk' );
 		mkdirSync( out, { recursive: true } );
 		cpSync( join( scratch, SLUG ), trunk, { recursive: true } );
@@ -147,8 +151,8 @@ function stage( zip, out, assets ) {
 	const trunk = join( out, 'trunk' );
 	const header = readFileSync( join( trunk, `${ SLUG }.php` ), 'utf8' );
 	const version = /^[ \t/*#@]*Version:[ \t]*(\S+)/m.exec( header )?.[ 1 ];
-	if ( ! version ) {
-		throw new StageError( 'no Version header in the plugin file' );
+	if ( ! version || ! /^\d+\.\d+\.\d+(-[\w.]+)?$/.test( version ) ) {
+		throw new StageError( `bad Version header: ${ version }` );
 	}
 	const readmeFile = join( trunk, 'readme.txt' );
 	const readme = stripMarkers( readFileSync( readmeFile, 'utf8' ) );
@@ -178,14 +182,18 @@ function main() {
 	const zip = opt( '--zip' );
 	const out = opt( '--out' );
 	if ( ! zip || ! out ) {
-		console.error( 'usage: svn-stage.mjs --zip <file> --out <dir> [--assets <dir>]' );
+		console.error(
+			'usage: svn-stage.mjs --zip <file> --out <dir> [--assets <dir>]'
+		);
 		process.exit( 2 );
 	}
 	try {
 		const { version, note } = stage( zip, out, opt( '--assets' ) );
 		const files = list( out );
 		console.log( `Staged ${ version }: ${ note }.` );
-		console.log( `Would commit ${ files.length } files (dry run, nothing sent to SVN):` );
+		console.log(
+			`Would commit ${ files.length } files (dry run, nothing sent to SVN):`
+		);
 		for ( const f of files ) {
 			console.log( f );
 		}

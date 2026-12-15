@@ -24,9 +24,8 @@ jobs:
     env:
       TAG: ${{ inputs.tag }}
     steps:
+      # The default branch holds the stage script. Only the zip comes from the tag.
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.tag }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
