@@ -101,6 +101,34 @@ final class AbilityAllowlistTest extends TestCase {
 	}
 
 	/**
+	 * The files in inc/abilities/ that a source of inc/abilities.php requires,
+	 * by name.
+	 *
+	 * @param string $source The PHP source of inc/abilities.php.
+	 * @return array<int,string>
+	 */
+	private static function required_files( string $source ): array {
+		preg_match_all( '#require_once\s+__DIR__\s*\.\s*\'/abilities/([a-z0-9-]+\.php)\'\s*;#', $source, $matches );
+		$files = $matches[1];
+		sort( $files );
+
+		return $files;
+	}
+
+	/**
+	 * The files in inc/abilities/ that a source does not require, by name.
+	 *
+	 * @param string $source The PHP source of inc/abilities.php.
+	 * @return array<int,string>
+	 */
+	private static function unrequired_files( string $source ): array {
+		$on_disk = array_map( 'basename', glob( self::ROOT . '/inc/abilities/*.php' ) ?: [] );
+		sort( $on_disk );
+
+		return array_values( array_diff( $on_disk, self::required_files( $source ) ) );
+	}
+
+	/**
 	 * Empty stand-ins for the block type and pattern registries, which
 	 * insert's registration reads to list the pack's blocks and patterns.
 	 * Only from a test that runs in its own process: a class cannot be taken
@@ -354,6 +382,23 @@ final class AbilityAllowlistTest extends TestCase {
 		$this->assertSame( $expected, $names, 'A new ability is added to ABILITIES once its name keeps to the rules below.' );
 	}
 
+	public function test_inc_abilities_requires_every_file_in_inc_abilities_dir(): void {
+		$source = file_get_contents( self::ROOT . '/inc/abilities.php' );
+		$this->assertIsString( $source );
+		$this->assertNotEmpty( self::required_files( $source ), 'Found the require_once lines.' );
+
+		$this->assertSame( [], self::unrequired_files( $source ), 'inc/abilities.php does not require these files in inc/abilities/. load() globs the directory, so the test would pass while register() called a function that was never loaded.' );
+	}
+
+	public function test_the_require_check_finds_a_planted_gap(): void {
+		$source  = file_get_contents( self::ROOT . '/inc/abilities.php' );
+		$this->assertIsString( $source );
+		$planted = str_replace( "require_once __DIR__ . '/abilities/find-posts.php';", '', $source, $count );
+
+		$this->assertSame( 1, $count, 'The plant removes one require_once.' );
+		$this->assertSame( [ 'find-posts.php' ], self::unrequired_files( $planted ) );
+	}
+
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
 	public function test_register_calls_every_register_function_in_inc_abilities(): void {
@@ -371,7 +416,7 @@ final class AbilityAllowlistTest extends TestCase {
 		sort( $from_register );
 		sort( $found );
 
-		$this->assertSame( $found, $from_register, 'Each register_*() function in inc/abilities/ registers abilities, takes no arguments and is called from register() in shared.php, and each file is required from inc/abilities.php. A helper that does something else takes another name.' );
+		$this->assertSame( $found, $from_register, 'Each register_*() function in inc/abilities/ registers abilities, takes no arguments and is called from register() in shared.php. A helper that does something else takes another name.' );
 	}
 
 	#[RunInSeparateProcess]
