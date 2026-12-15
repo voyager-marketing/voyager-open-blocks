@@ -8,12 +8,13 @@
  * this pack. This test reads that section and checks that:
  *
  * - it lists exactly seven conditions, numbered 1 to 7;
- * - each condition names a command, or says "No command checks this yet.";
+ * - each condition names a command. Condition 2, no Voyager endpoint, has no
+ *   command yet, so it alone may say "No command checks this yet." instead;
  * - every command the section names is an npm script in package.json, run as
  *   `npm run <script>`, or a Composer script in composer.json, run as
  *   `composer <script>`. A code span that starts like any other command (npx,
- *   node, block-runner, wp and the rest) fails, so a check the repo does not
- *   ship can't be named;
+ *   node, block-runner, wp, vendor/bin/ and the rest) fails, so a check the
+ *   repo does not ship can't be named;
  * - it says a promoted block is rewritten, not copied, and that the lab's copy
  *   is deprecated afterwards.
  *
@@ -32,11 +33,18 @@ export const CONDITIONS = 7;
 export const NO_COMMAND = 'No command checks this yet.';
 
 /**
+ * The one condition that may say NO_COMMAND in place of a command: no request
+ * to a Voyager service, which no script checks yet. Any other condition that
+ * drops its commands behind the sentence fails.
+ */
+export const UNCHECKED = 2;
+
+/**
  * First words of a code span that reads as a command. Only `npm run` and
  * `composer` with a script the repo defines are allowed; the rest fail.
  */
 const COMMAND_START =
-	/^(?:npm|npx|pnpm|yarn|composer|node|php|wp|git|block-runner|wesper|vendor\/bin\/)(?:\s|$)/;
+	/^(?:(?:npm|npx|pnpm|yarn|composer|node|php|phpunit|phpstan|wp|wp-scripts|git|bash|sh|block-runner|wesper)(?:\s|$)|(?:\.\/)?vendor\/bin\/\S)/;
 
 /**
  * The text of the section under a level-two heading, up to the next one.
@@ -148,9 +156,16 @@ export function problems( markdown, scripts ) {
 		const named = codeSpans( item.text )
 			.map( ( span ) => command( span, scripts ) )
 			.filter( Boolean );
-		if ( ! named.length && ! item.text.includes( NO_COMMAND ) ) {
+		if ( named.length ) {
+			continue;
+		}
+		if ( ! item.text.includes( NO_COMMAND ) ) {
 			found.push(
 				`condition ${ item.number } names no command and does not say "${ NO_COMMAND }"`
+			);
+		} else if ( item.number !== UNCHECKED ) {
+			found.push(
+				`condition ${ item.number } names no command, and "${ NO_COMMAND }" is allowed only in condition ${ UNCHECKED }`
 			);
 		}
 	}
@@ -240,6 +255,33 @@ test( 'plant: a condition with no command and no "No command checks this yet."',
 	);
 } );
 
+test( 'plant: a condition other than 2 drops its commands behind "No command checks this yet."', () => {
+	const markdown = planted( ( body ) =>
+		body.replace(
+			/^1\.\s.*$/m,
+			`1. **No Orbit.** ${ NO_COMMAND } The reviewer looks for it.`
+		)
+	);
+	assert.ok(
+		problems( markdown, scripts ).includes(
+			`condition 1 names no command, and "${ NO_COMMAND }" is allowed only in condition ${ UNCHECKED }`
+		),
+		problems( markdown, scripts ).join( '\n' )
+	);
+} );
+
+test( 'plant: a vendor/bin command', () => {
+	const markdown = planted( ( body ) =>
+		body.replace( '`composer phpstan`', '`vendor/bin/phpstan analyse`' )
+	);
+	assert.ok(
+		problems( markdown, scripts ).includes(
+			'`vendor/bin/phpstan analyse` is not an npm or Composer script this repo defines'
+		),
+		problems( markdown, scripts ).join( '\n' )
+	);
+} );
+
 test( 'plant: a script package.json does not define', () => {
 	const markdown = planted( ( body ) =>
 		body.replace( '`npm run design-check`', '`npm run a11y-check`' )
@@ -309,10 +351,16 @@ test( 'a code span that is no command, such as a path or a function, is not chec
 	assert.equal( command( 'wp_register_ability()', none ), null );
 	assert.equal( command( 'voyager-orbit/*', none ), null );
 	assert.equal( command( '--strict', none ), null );
-	assert.deepEqual( command( 'wp plugin list', none ), {
-		command: 'wp plugin list',
-		ok: false,
-	} );
+	for ( const span of [
+		'wp plugin list',
+		'vendor/bin/phpunit',
+		'./vendor/bin/phpstan analyse',
+		'phpunit --testsuite Unit',
+		'wp-scripts lint-js',
+		'bash scripts/x.sh',
+	] ) {
+		assert.deepEqual( command( span, none ), { command: span, ok: false } );
+	}
 	assert.deepEqual(
 		command( 'npm run playground -- blueprint <name>', {
 			npm: [ 'playground' ],
