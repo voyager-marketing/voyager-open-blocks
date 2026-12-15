@@ -14,7 +14,7 @@
  * The rest keeps the adapter the site's own: composer.json requires neither the
  * MCP Adapter nor wordpress/abilities, the plugin header requires no
  * mcp-adapter plugin, and every ability keeps meta.mcp.public true, the flag
- * every adapter since 0.5.0 reads.
+ * the MCP Adapter reads to list an ability.
  *
  * Each check is also run on a planted fault, so each is shown to fail.
  *
@@ -166,7 +166,8 @@ final class AbilityAllowlistTest extends TestCase {
 	/**
 	 * Every register_*() function in the abilities' namespace but
 	 * register_category(), whether register() calls it or not. Lowercase, as
-	 * PHP lists them.
+	 * PHP lists them. Each is called with no arguments, so in inc/abilities/
+	 * the name is kept for a function that registers abilities and takes none.
 	 *
 	 * @return list<string>
 	 */
@@ -370,7 +371,7 @@ final class AbilityAllowlistTest extends TestCase {
 		sort( $from_register );
 		sort( $found );
 
-		$this->assertSame( $found, $from_register, 'Each register_*() function in inc/abilities/ is called from register() in shared.php, and each file is required from inc/abilities.php.' );
+		$this->assertSame( $found, $from_register, 'Each register_*() function in inc/abilities/ registers abilities, takes no arguments and is called from register() in shared.php, and each file is required from inc/abilities.php. A helper that does something else takes another name.' );
 	}
 
 	#[RunInSeparateProcess]
@@ -460,7 +461,7 @@ final class AbilityAllowlistTest extends TestCase {
 	#[RunInSeparateProcess]
 	#[PreserveGlobalState( false )]
 	public function test_every_ability_keeps_meta_mcp_public_true(): void {
-		$this->assertSame( [], self::not_public( self::registered() ), 'The pack relies on the site\'s MCP Adapter to list its abilities, and every adapter since 0.5.0 reads meta.mcp.public.' );
+		$this->assertSame( [], self::not_public( self::registered() ), 'The pack relies on the site\'s MCP Adapter to list its abilities, and the adapter reads meta.mcp.public to list one.' );
 	}
 
 	public function test_the_mcp_public_check_finds_a_planted_one(): void {
