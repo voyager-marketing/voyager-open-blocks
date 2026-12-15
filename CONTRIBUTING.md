@@ -72,6 +72,22 @@ CI runs the build-drift check, `npm run check`, both linters, PHP lint, `compose
 4. Open a pull request that says what changed and why, and how you checked it. Give it a conventional commit title (`feat: add the icon block`). Merges are squashes, so the title becomes the commit that release-please reads, and CI fails a title that is not one. Types: feat, fix, docs, style, refactor, perf, test, chore, revert. Keep the header to 72 characters.
 5. A maintainer merges it through the merge queue. Your branch does not have to be up to date with `main`: the queue puts your change on top of `main`, runs the required checks on that commit and merges it if they pass. Update from `main` only to fix a conflict.
 
+## Promoting a block from voyager-blocks
+
+voyager-blocks is Voyager's internal block plugin, where new blocks are tried first. A block moves from there into this pack only when it meets all seven conditions below. Each one names the command that checks it, and says what no command checks yet.
+
+1. **No Orbit.** The block needs nothing from Voyager's Orbit plugin: no `voyager-orbit/*` ability, and no Orbit class, option or hook. `composer phpstan` runs where Orbit is not installed, so it reports a call to an Orbit class or function that no `class_exists()` or `function_exists()` guards. `composer test` fails when the pack registers an ability under `voyager-orbit/` or another internal Voyager prefix. No command catches an Orbit option or hook, an Orbit ability called by name, or a guarded call: the reviewer searches the block's code for "orbit".
+2. **No Voyager endpoint.** The block sends no request to a Voyager service, such as Voyager's portal, its MCP server or voyagermark.com. No command checks this yet. Until one does, the reviewer reads the block's PHP and JavaScript for outbound requests (`wp_remote_get()` and the rest of the HTTP API, `fetch()`) and for Voyager host names.
+3. **Abilities through core only.** Every ability the block adds is registered with core's Abilities API (`wp_register_ability()`), in a file in `inc/abilities/`, under the pack's own prefix, `voyager-open-blocks/`. `composer test` fails on any other prefix, on a prefix WordPress or Voyager's own plugins keep, on a name WordPress registers itself, and when `composer.json` bundles the MCP Adapter or the abilities package. `npm run e2e` runs the pack's abilities over REST in a real WordPress: add steps for the block's own.
+4. **Accessible.** The block's patterns pass the pack's rendered checks. `npm run design-check` renders every pattern in every section style and fails on an axe-core violation (WCAG 2.0 and 2.1, A and AA), on low contrast, on content wider than the screen and on motion when reduced motion is on.
+5. **Valid blocks.** Its patterns are built from intents and pass Block Runner at `--strict` with no warnings. `npm run patterns:validate` runs Block Runner on them, and `npm run check` runs it with the other offline gates.
+6. **A Playground blueprint.** The block has `blueprints/<name>.json`, which installs the pack and opens a page that shows the block. `npm run playground -- blueprint <name>` boots a fresh Playground from it, so you can see that it works.
+7. **Docs.** A row in the README's table of items, with its skill and a Playground link, and `skills/voyager-open-<name>/SKILL.md` with a "Tell your agent" prompt. `npm run e2e` checks that the prompt ability serves every skill's prompt as written. No command checks that the row and the skill exist: the reviewer does.
+
+A promoted block is rewritten for this pack, not copied. Build it from these conditions and leave out anything that ties it to Voyager. Once it ships here, the copy in voyager-blocks is deprecated, so a site never runs two copies of one block.
+
+Research into listing the pack on wordpress.org is not finished. It may add conditions from the plugin directory's guidelines.
+
 ## How a release happens
 
 You don't tag by hand. release-please keeps one open release PR on `main` that bumps the version in `voyager-open-blocks.php` (the header and `VOYAGER_OPEN_BLOCKS_VERSION`), the `readme.txt` Stable tag, the entry skill's `pack-version` and `package.json`, and writes `CHANGELOG.md` from the commit titles. Feat bumps the minor version and fix the patch. A breaking change (`feat!:` or a `BREAKING CHANGE:` footer) bumps the major.
