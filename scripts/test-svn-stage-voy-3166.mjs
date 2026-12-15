@@ -36,7 +36,8 @@ function walk( dir ) {
 
 /**
  * Build a stored (uncompressed) zip from name/data pairs.
- * @param files
+ * @param {Array<[string, Buffer]>} files Name and data pairs.
+ * @return {Buffer} The zip.
  */
 function makeZip( files ) {
 	const locals = [];
