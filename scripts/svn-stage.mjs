@@ -3,7 +3,7 @@
  * Stage the release zip as a wordpress.org SVN tree. Dry run only.
  *
  *   node scripts/svn-stage.mjs --zip voyager-open-blocks.zip --out stage \
- *     [--assets .wordpress-org]
+ *     [--assets .wordpress-org] [--tag v1.2.3]
  *
  * Writes <out>/trunk/, <out>/tags/<version>/ and <out>/assets/, then prints
  * every file it would commit. It never calls svn and reads no secret: the
@@ -118,7 +118,7 @@ function list( dir ) {
 	return out;
 }
 
-function stage( zip, out, assets ) {
+function stage( zip, out, assets, tag ) {
 	if ( ! existsSync( zip ) ) {
 		throw new StageError( `no zip at ${ zip }` );
 	}
@@ -154,6 +154,11 @@ function stage( zip, out, assets ) {
 	if ( ! version || ! /^\d+\.\d+\.\d+(-[\w.]+)?$/.test( version ) ) {
 		throw new StageError( `bad Version header: ${ version }` );
 	}
+	if ( tag && tag.replace( /^v/, '' ) !== version ) {
+		throw new StageError(
+			`tag ${ tag } does not equal Version ${ version }`
+		);
+	}
 	const readmeFile = join( trunk, 'readme.txt' );
 	const readme = stripMarkers( readFileSync( readmeFile, 'utf8' ) );
 	const stable = /^Stable tag:[ \t]*(\S+)/m.exec( readme )?.[ 1 ];
@@ -183,12 +188,17 @@ function main() {
 	const out = opt( '--out' );
 	if ( ! zip || ! out ) {
 		console.error(
-			'usage: svn-stage.mjs --zip <file> --out <dir> [--assets <dir>]'
+			'usage: svn-stage.mjs --zip <file> --out <dir> [--assets <dir>] [--tag <tag>]'
 		);
 		process.exit( 2 );
 	}
 	try {
-		const { version, note } = stage( zip, out, opt( '--assets' ) );
+		const { version, note } = stage(
+			zip,
+			out,
+			opt( '--assets' ),
+			opt( '--tag' )
+		);
 		const files = list( out );
 		console.log( `Staged ${ version }: ${ note }.` );
 		console.log(

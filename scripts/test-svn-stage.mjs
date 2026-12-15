@@ -1,7 +1,7 @@
 /**
  * Known-answer test for scripts/svn-stage.mjs.
  *
- *   node --test scripts/test-svn-stage-voy-3166.mjs
+ *   node --test scripts/test-svn-stage.mjs
  *
  * The zip is built here from tests/fixtures/svn-stage/plugin/ with a small
  * stored-entry writer, so no binary is committed and no zip tool is needed to
@@ -19,7 +19,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { crc32 } from 'node:zlib';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
@@ -178,4 +178,49 @@ test( 'a missing required file exits non-zero', () => {
 	const r = run( files );
 	assert.equal( r.status, 1 );
 	assert.match( r.stderr, /zip is missing LICENSE/ );
+} );
+
+test( 'a tag that differs from the staged Version exits non-zero', () => {
+	const bad = run( fixtureFiles(), [ '--tag', 'v1.2.3-rc.1' ] );
+	assert.equal( bad.status, 1 );
+	assert.match(
+		bad.stderr,
+		/tag v1\.2\.3-rc\.1 does not equal Version 1\.2\.3/
+	);
+	const ok = run( fixtureFiles(), [ '--tag', 'v1.2.3' ] );
+	assert.equal( ok.status, 0, ok.stderr );
+} );
+
+/**
+ * The zip rules from a release workflow's "Check the zip" step.
+ *
+ * @param {string} file Workflow file name in .github/workflows.
+ * @return {{required: string[], forbidden: string[]}} The two lists.
+ */
+function workflowRules( file ) {
+	const text = readFileSync(
+		join( root, '.github', 'workflows', file ),
+		'utf8'
+	);
+	const required = /for path in ([^;]+); do/.exec( text )?.[ 1 ].split( ' ' );
+	const forbidden = /grep -c -E '([^']+)'/
+		.exec( text )?.[ 1 ]
+		.split( '|' )
+		.map( ( p ) => p.replaceAll( '/', '' ) );
+	return { required, forbidden };
+}
+
+test( 'the zip rules match release.yml and release-please.yml', async () => {
+	const { REQUIRED, FORBIDDEN } = await import(
+		pathToFileURL( script ).href
+	);
+	for ( const file of [ 'release.yml', 'release-please.yml' ] ) {
+		const rules = workflowRules( file );
+		assert.deepEqual( rules.required, REQUIRED, file );
+		assert.deepEqual(
+			[ ...rules.forbidden ].sort(),
+			[ ...FORBIDDEN ].sort(),
+			file
+		);
+	}
 } );

@@ -38,4 +38,4 @@ jobs:
       # .wordpress-org/ is not committed. The script prints "no assets" when
       # it is absent.
       - name: Stage and list the files
-        run: node scripts/svn-stage.mjs --zip "$RUNNER_TEMP/voyager-open-blocks.zip" --out "$RUNNER_TEMP/svn" --assets .wordpress-org
+        run: node scripts/svn-stage.mjs --zip "$RUNNER_TEMP/voyager-open-blocks.zip" --out "$RUNNER_TEMP/svn" --assets .wordpress-org --tag "$TAG"
