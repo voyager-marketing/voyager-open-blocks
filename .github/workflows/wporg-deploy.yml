@@ -1,0 +1,41 @@
+name: WordPress.org deploy (dry run)
+
+# Dry run only. Downloads the zip attached to a release, stages it as the
+# wordpress.org SVN layout (trunk/, tags/<version>/, assets/) and prints the
+# files it would commit. It has no commit step, no svn call and reads no SVN
+# secret: the plugin is not on wordpress.org yet. The commit step is a later
+# issue, behind secrets.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag whose zip to stage, for example v0.9.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    name: Stage the release zip
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      # The default branch holds the stage script. Only the zip comes from the tag.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Download the release zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --pattern voyager-open-blocks.zip --dir "$RUNNER_TEMP"
+
+      # .wordpress-org/ is not committed. The script prints "no assets" when
+      # it is absent.
+      - name: Stage and list the files
+        run: node scripts/svn-stage.mjs --zip "$RUNNER_TEMP/voyager-open-blocks.zip" --out "$RUNNER_TEMP/svn" --assets .wordpress-org --tag "$TAG"
