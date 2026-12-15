@@ -1,0 +1,25 @@
+{
+	"about": "Ability names WordPress registers, by the release that added them, and those committed to trunk (7.3-alpha) for the next one. No ability of the pack may take one. The 6.9 names were checked in WordPress 7.1.1's wp-includes/abilities.php. The 7.2 and trunk names come from the maintainers' research on core's AI surface (2026-12-14), not yet checked here against core's source: check them against src/wp-includes/abilities.php at tag 7.2.0 and on trunk before relying on them. ipsum/get-design-guide is registered by Ipsum, the default theme bundled with 7.2, while it is the active theme. A trunk name can change before release.",
+	"names": {
+		"6.9": [
+			"core/get-site-info",
+			"core/get-user-info",
+			"core/get-environment-info"
+		],
+		"7.2": [
+			"core/content-query",
+			"core/users-query",
+			"core/settings-get",
+			"ipsum/get-design-guide"
+		],
+		"trunk": [
+			"core/settings-update",
+			"core/content-create",
+			"core/content-update",
+			"core/content-delete",
+			"core/user-create",
+			"core/user-update",
+			"core/user-delete"
+		]
+	}
+}
