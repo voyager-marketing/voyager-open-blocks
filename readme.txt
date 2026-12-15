@@ -14,7 +14,7 @@ Ready-made business sections and an icon block that show your phone, email and a
 
 == Description ==
 
-Voyager Open Blocks adds twelve ready-made page sections, an icon block, a facts block and a contact details block to the block editor. What sets it apart: the sections that show your business details are bound to one screen, Settings > Site Data. It registers eleven abilities on core's Abilities API, so an agent can place and check them. And it makes no AI call of its own. Enter your phone number, email, address, hours and social links on Settings > Site Data once. When your phone number changes, change it there, and every section that shows it follows.
+Voyager Open Blocks adds twelve ready-made page sections, an icon block, a facts block and a contact details block to the block editor. The sections that show your business details are bound to one screen, Settings > Site Data. The plugin registers eleven abilities on core's Abilities API, so an agent can place and check them, and it makes no AI call of its own. Enter your phone number, email, address, hours and social links on Settings > Site Data once. When your phone number changes, change it there, and every section that shows it follows.
 
 The plugin uses no external service, makes no outbound request and does no tracking. You need no code and no AI agent. Insert the sections from the "Business sections (Open Blocks)" category in the pattern inserter, like any other pattern. See every section live at [demo.voyagermark.com/open-blocks](https://demo.voyagermark.com/open-blocks/).
 
@@ -79,7 +79,7 @@ Recipes and the full API reference are in [docs/use-in-your-theme.md](https://gi
 
 = Accessibility =
 
-The sections are built to WCAG 2.1 level AA. Each section is checked in a headless browser with axe-core, using every rule tagged `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa`, plus heading order. Links, buttons and form controls are measured for a 44px tap target, and each block's own text and background colours for a contrast of 4.5:1. Animations, such as the logo marquee and the icon block's, stop when a visitor's device asks for reduced motion.
+The sections are checked against WCAG 2.1 level AA. Each section is checked in a headless browser with axe-core, using every rule tagged `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa`, plus heading order. Links, buttons and form controls are measured for a 44px tap target, and each block's own text and background colours for a contrast of 4.5:1. Animations, such as the logo marquee and the icon block's, stop when a visitor's device asks for reduced motion.
 
 Known limits: the checks scan the sections, not your theme's header, footer or page landmarks, so those are your theme's to get right. The sections take their colours from your theme, so a theme with low-contrast presets can make them hard to read. The pack ships placeholder images and logos: give each of yours alt text, which the `audit` ability lists when it is missing. The text and photos you add are yours to check.
 
@@ -93,7 +93,7 @@ The loop is built on two open tools from Human Made: [Wesper](https://github.com
 
 == Installation ==
 
-1. In wp-admin, go to Plugins > Add New Plugin, search for "Voyager Open Blocks", choose Install Now, then Activate.
+1. In wp-admin, go to Plugins > Add New Plugin, search for "Voyager Open Blocks", choose Install Now, then Activate. If the plugin is not listed yet, choose Upload Plugin and pick the zip from the release linked below.
 2. Enter your business details under Settings > Site Data, so the sections have values to show. Until you do, they show placeholder text.
 3. In the block editor, open the inserter, choose Patterns, then the "Business sections (Open Blocks)" category.
 

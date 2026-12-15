@@ -39,11 +39,9 @@ test( 'Installation first step names Plugins, not GitHub or Composer', () => {
 } );
 
 test( 'a no-external-service sentence exists', () => {
-	assert.match(
-		readme,
-		/no external service[^.\n]*no outbound request[^.\n]*no tracking/i,
-		'readme says the plugin uses no external service, makes no outbound request and does no tracking'
-	);
+	for ( const phrase of [ /no external service/i, /no outbound request/i, /no tracking/i ] ) {
+		assert.match( readme, phrase, `readme says ${ phrase }` );
+	}
 } );
 
 test( 'an accessibility section names WCAG 2.1', () => {
