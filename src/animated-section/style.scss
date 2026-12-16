@@ -1,0 +1,83 @@
+/**
+ * voyager-open/animated-section: the entrance.
+ *
+ * CSS alone, on the scroll, with no script (DESIGN.md, Motion). It is the
+ * Reveal's technique with three presets: fade, slide up and scale. Two
+ * animations, both bound to scroll, so a visitor with motion off, or a browser
+ * without view timelines, sees the content in place:
+ *
+ * - The preset, on the section's own view() timeline over
+ *   `entry 0% entry 20vh`: from no opacity, and from a lift or a smaller size,
+ *   to the section's own style. Its fill mode is none, so outside that range
+ *   the content shows as it is. A section below the first screen is at full
+ *   opacity in a full-page capture, which does not scroll.
+ * - The hold, on the scroller's own scroll() timeline over its first 20vh,
+ *   added on top: opacity 1 at the top of the page, falling to 0 by 20vh. A
+ *   section half on the first screen at load is held at full opacity, and the
+ *   two ranges are the same length, so it never fades as the visitor starts
+ *   to scroll either.
+ *
+ * Nothing is hidden until an animation runs, so nothing waits for a script.
+ * The animation is on the inner box, not the section, so a full-width
+ * background stays put and only the content moves.
+ */
+@media (prefers-reduced-motion: no-preference) {
+
+	@supports (animation-timeline: view()) and (animation-composition: add) {
+
+		.wp-block-voyager-open-animated-section__inner {
+			animation-duration: 1ms, 1ms;
+			animation-timing-function: linear, linear;
+			animation-fill-mode: none, both;
+			animation-timeline: view(), scroll();
+			animation-range: entry 0% entry 20vh, 0 20vh;
+			animation-composition: replace, add;
+		}
+
+		.wp-block-voyager-open-animated-section__inner.is-animation-fade {
+			animation-name: voyager-open-animated-fade, voyager-open-animated-hold;
+		}
+
+		.wp-block-voyager-open-animated-section__inner.is-animation-slide-up {
+			animation-name: voyager-open-animated-slide-up, voyager-open-animated-hold;
+		}
+
+		.wp-block-voyager-open-animated-section__inner.is-animation-scale {
+			animation-name: voyager-open-animated-scale, voyager-open-animated-hold;
+		}
+	}
+}
+
+@keyframes voyager-open-animated-fade {
+
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes voyager-open-animated-slide-up {
+
+	from {
+		opacity: 0;
+		translate: 0 2rem;
+	}
+}
+
+@keyframes voyager-open-animated-scale {
+
+	from {
+		opacity: 0;
+		scale: 0.94;
+	}
+}
+
+@keyframes voyager-open-animated-hold {
+
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}

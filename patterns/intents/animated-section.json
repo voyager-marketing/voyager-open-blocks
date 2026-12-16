@@ -1,0 +1,119 @@
+{
+	"title": "Animated section",
+	"description": "A section whose heading, one line and button ease into place as it scrolls into view: the heading, one line of copy and one button, inside the animated section block, centred at wide width. With motion off the content is in place.",
+	"categories": [
+		"voyager-open",
+		"text"
+	],
+	"keywords": [
+		"animated",
+		"reveal",
+		"fade",
+		"scroll",
+		"introduction",
+		"call to action"
+	],
+	"viewportWidth": 1280,
+	"copy_rules": {
+		"Heading": {
+			"purpose": "The section's h2: what the section is about, in a few words.",
+			"min": 5,
+			"max": 60,
+			"required": true,
+			"claim": false
+		},
+		"Body": {
+			"purpose": "One line that follows the heading. No price, rating, licence or promise unless the owner gave it.",
+			"min": 20,
+			"max": 160,
+			"required": true,
+			"claim": false
+		},
+		"Primary button": {
+			"purpose": "The section's one action, as what happens when it is pressed, such as Ask for a quote.",
+			"min": 2,
+			"max": 24,
+			"required": false,
+			"claim": false
+		}
+	},
+	"intent": {
+		"blocks": [
+			{
+				"block": "core/group",
+				"attrs": {
+					"tagName": "section",
+					"align": "full",
+					"metadata": {
+						"name": "Animated section"
+					},
+					"style": {
+						"spacing": {
+							"padding": {
+								"top": "var:preset|spacing|60",
+								"bottom": "var:preset|spacing|60",
+								"left": "var:preset|spacing|50",
+								"right": "var:preset|spacing|50"
+							}
+						}
+					},
+					"layout": {
+						"type": "constrained"
+					}
+				},
+				"children": [
+					{
+						"block": "voyager-open/animated-section",
+						"attrs": {
+							"animation": "slide-up",
+							"metadata": {
+								"name": "Animated content"
+							}
+						},
+						"children": [
+							{
+								"block": "core/heading",
+								"level": 2,
+								"text": "A section that moves into place",
+								"attrs": {
+									"metadata": {
+										"name": "Heading"
+									}
+								}
+							},
+							{
+								"block": "core/paragraph",
+								"text": "It eases in as a visitor scrolls to it. Without motion, or without the effect, the same words are already there.",
+								"attrs": {
+									"metadata": {
+										"name": "Body"
+									}
+								}
+							},
+							{
+								"block": "core/buttons",
+								"attrs": {
+									"metadata": {
+										"name": "Buttons"
+									}
+								},
+								"children": [
+									{
+										"block": "core/button",
+										"text": "Ask for a quote",
+										"url": "/contact/",
+										"attrs": {
+											"metadata": {
+												"name": "Primary button"
+											}
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

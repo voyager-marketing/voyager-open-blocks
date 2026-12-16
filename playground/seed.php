@@ -143,6 +143,24 @@ $voyager_open_seed = static function (): void {
 				]
 			),
 		],
+		// The animated section three times, one entrance each, then the pattern. Spacers a screen tall put each one below the fold, so scrolling plays it. Nothing is hidden until it plays: with motion off the content is in place.
+		'animated-section' => [
+			'Animated section',
+			implode(
+				"\n\n",
+				[
+					'<!-- wp:paragraph --><p>Scroll down. Each section below eases into place as it enters the screen: fade, slide up, then scale. With motion turned off in your system settings, or with JavaScript off, the same content is already in place.</p><!-- /wp:paragraph -->',
+					'<!-- wp:spacer {"height":"80vh"} --><div style="height:80vh" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
+					'<!-- wp:voyager-open/animated-section {"animation":"fade","align":"wide"} --><!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Fade</h2><!-- /wp:heading --><!-- wp:paragraph --><p>The section fades in as it enters the screen.</p><!-- /wp:paragraph --><!-- /wp:voyager-open/animated-section -->',
+					'<!-- wp:spacer {"height":"80vh"} --><div style="height:80vh" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
+					'<!-- wp:voyager-open/animated-section {"animation":"slide-up","align":"wide"} --><!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Slide up</h2><!-- /wp:heading --><!-- wp:paragraph --><p>The section fades in and lifts into place.</p><!-- /wp:paragraph --><!-- /wp:voyager-open/animated-section -->',
+					'<!-- wp:spacer {"height":"80vh"} --><div style="height:80vh" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
+					'<!-- wp:voyager-open/animated-section {"animation":"scale","align":"wide"} --><!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Scale</h2><!-- /wp:heading --><!-- wp:paragraph --><p>The section fades in as it grows to full size.</p><!-- /wp:paragraph --><!-- /wp:voyager-open/animated-section -->',
+					'<!-- wp:spacer {"height":"80vh"} --><div style="height:80vh" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
+					'<!-- wp:pattern {"slug":"voyager-open/animated-section"} /-->',
+				]
+			),
+		],
 		'facts'           => [
 			'Facts',
 			implode(

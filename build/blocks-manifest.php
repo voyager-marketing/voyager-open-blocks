@@ -1,6 +1,75 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'animated-section' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'voyager-open/animated-section',
+		'version' => '0.1.0',
+		'title' => 'Animated section',
+		'category' => 'design',
+		'icon' => 'image-flip-vertical',
+		'description' => 'A section that fades, slides up or scales into place as it scrolls into view. CSS only, with no script. The content shows in full with JavaScript off and when a visitor has asked for less motion.',
+		'keywords' => array(
+			'animation',
+			'animated',
+			'reveal',
+			'scroll',
+			'fade',
+			'section'
+		),
+		'textdomain' => 'voyager-open-blocks',
+		'attributes' => array(
+			'animation' => array(
+				'type' => 'string',
+				'default' => 'fade',
+				'enum' => array(
+					'fade',
+					'slide-up',
+					'scale'
+				)
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			),
+			'color' => array(
+				'background' => true,
+				'text' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'animation' => 'slide-up'
+			),
+			'innerBlocks' => array(
+				array(
+					'name' => 'core/heading',
+					'attributes' => array(
+						'content' => 'A section that moves into place'
+					)
+				),
+				array(
+					'name' => 'core/paragraph',
+					'attributes' => array(
+						'content' => 'Its content is on the page whether or not the animation runs.'
+					)
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
 	'comparison-slider' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

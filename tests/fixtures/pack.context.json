@@ -9,7 +9,7 @@
 		"collectedAt": "1970-01-01T00:00:00Z",
 		"collector": "fixture",
 		"collectorVersion": "scripts/lib/pack-blocks.mjs",
-		"sourceHash": "sha256:b3d702dce296c12ccc175ba17b0231881c3cc52d6fb5640c303c01447568e506",
+		"sourceHash": "sha256:1adf407f929db8a34e018b562c5bdfdf2928d9f444d7e84e6021cf4c12d042b6",
 		"partial": true
 	},
 	"warnings": [
@@ -65,6 +65,42 @@
 	],
 	"blocks": {
 		"types": [
+			{
+				"name": "voyager-open/animated-section",
+				"apiVersion": 3,
+				"title": "Animated section",
+				"category": "design",
+				"attributes": {
+					"animation": {
+						"type": "string",
+						"default": "fade",
+						"enum": [
+							"fade",
+							"slide-up",
+							"scale"
+						]
+					}
+				},
+				"supports": {
+					"html": false,
+					"anchor": true,
+					"align": [
+						"wide",
+						"full"
+					],
+					"spacing": {
+						"margin": true,
+						"padding": true
+					},
+					"color": {
+						"background": true,
+						"text": true
+					}
+				},
+				"source": "plugin",
+				"parent": null,
+				"ancestor": null
+			},
 			{
 				"name": "voyager-open/comparison-slider",
 				"apiVersion": 3,

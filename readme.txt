@@ -14,7 +14,7 @@ Ready-made business sections and an icon block that show your phone, email and a
 
 == Description ==
 
-Voyager Open Blocks adds fourteen ready-made page sections, an icon block, a facts block, a contact details block, a before and after slider block and a video lightbox block to the block editor. The sections that show your business details are bound to one screen, Settings > Site Data. The plugin registers eleven abilities on core's Abilities API, so an agent can place and check them, and it makes no AI call of its own. Enter your phone number, email, address, hours and social links on Settings > Site Data once. When your phone number changes, change it there, and every section that shows it follows.
+Voyager Open Blocks adds fourteen ready-made page sections, an icon block, a facts block, a contact details block, a before and after slider block, a video lightbox block and an animated section block to the block editor. The sections that show your business details are bound to one screen, Settings > Site Data. The plugin registers eleven abilities on core's Abilities API, so an agent can place and check them, and it makes no AI call of its own. Enter your phone number, email, address, hours and social links on Settings > Site Data once. When your phone number changes, change it there, and every section that shows it follows.
 
 The plugin uses no external service, makes no outbound request and does no tracking, with one exception you control: a video lightbox that plays a YouTube or Vimeo video contacts that service after a visitor presses play, and not before. See "External services" below. You need no code and no AI agent. Insert the sections from the "Business sections (Open Blocks)" category in the pattern inserter, like any other pattern. See every section live at [demo.voyagermark.com/open-blocks](https://demo.voyagermark.com/open-blocks/).
 
@@ -37,6 +37,7 @@ The plugin uses no external service, makes no outbound request and does no track
 * **Icon block**: 35 outline icons, with an optional link and a CSS-only animation.
 * **Before and after slider block**: two images with a divider you drag or move with the arrow keys, and an optional one-time intro that reduced motion switches off.
 * **Video lightbox block**: a picture with a play button. The video opens in a dialog when a visitor presses play. Until then the page makes no request to YouTube or Vimeo, and a video file on your own site makes no outside request at all.
+* **Animated section block**: wrap any blocks so they fade, slide up or scale into place as they scroll into view. CSS only, with no script. The content is in place with motion off.
 * **Facts block**: a list with one item per line. Connected to your services, service area or credentials on Settings > Site Data, it shows that list and follows it.
 * **Contact details block**: your address, phone, email and hours. Connected to Settings > Site Data, the phone dials and the email opens a new message when a visitor taps them.
 * **Settings > Site Data**: one screen for the details every section reads.
