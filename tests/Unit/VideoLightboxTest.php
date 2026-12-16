@@ -44,7 +44,6 @@ final class VideoLightboxTest extends TestCase {
 		return (string) ob_get_clean();
 	}
 
-
 	/**
 	 * Hostile text, and how esc_attr() and esc_html() return each.
 	 *
