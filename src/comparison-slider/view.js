@@ -29,7 +29,11 @@ function playIntro( stage, range, target ) {
 	};
 	function stop() {
 		// A visitor who takes hold of the divider ends the intro where it is.
-		setPosition( stage, range.value );
+		const current = Number.parseFloat(
+			globalThis.getComputedStyle( stage ).getPropertyValue( POSITION )
+		);
+		range.value = String( current );
+		setPosition( stage, current );
 		intro.cancel();
 	}
 
@@ -55,6 +59,12 @@ function init( stage ) {
 	const target = Number( range.value );
 	setPosition( stage, 0 );
 	range.value = '0';
+
+	if ( ! ( 'IntersectionObserver' in globalThis ) ) {
+		setPosition( stage, target );
+		range.value = String( target );
+		return;
+	}
 
 	const observer = new globalThis.IntersectionObserver(
 		( entries ) => {

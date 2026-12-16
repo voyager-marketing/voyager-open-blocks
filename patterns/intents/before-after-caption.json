@@ -1,6 +1,6 @@
 {
 	"title": "Before and after slider with a caption",
-	"section": "comparison-slider",
+	"section": "before-after",
 	"layout": "caption",
 	"description": "Two pictures of the same job with a divider to drag between them, the slider first at wide width and one line of caption under it, with one button.",
 	"categories": [

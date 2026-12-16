@@ -38,14 +38,14 @@ The agent needs both images in the media library. It describes each in `beforeIm
 | `beforeLabel`, `afterLabel` | string | `Before`, `After` | The label text. |
 | `autoPlay` | boolean | `false` | The divider sweeps in from the left once, when the block scrolls into view. A visitor who asks for reduced motion sees it at `initialPosition` with no sweep. |
 
-Supports: anchor, `align` (`wide`, `full`), margin and text colour. The handle's icon takes the text colour.
+Supports: anchor, `align` (`wide`, `full`) and margin.
 
 ## The patterns
 
 | Pattern | Layout |
 |---|---|
-| `voyager-open/comparison-slider` | A heading and one line above the slider, then one button. |
-| `voyager-open/comparison-slider-caption` | The slider first, then one line of caption and one button. |
+| `voyager-open/before-after` | A heading and one line above the slider, then one button. |
+| `voyager-open/before-after-caption` | The slider first, then one line of caption and one button. |
 
 Both ship with the pack's grey placeholder pictures. Replace both images, and their descriptions, before the page goes live. The button links to `/contact/`: point it at a page the site has.
 
@@ -57,9 +57,9 @@ This is route 2, with a shell and Node. In the Wesper manifest, confirm `voyager
 
 This is route 1: the abilities, over MCP or REST, with no markup to write.
 
-- **insert**: `{"post_id": 123, "item": "voyager-open/comparison-slider", "attributes": {"beforeImageUrl": "https://example.com/before.jpg", "beforeImageAlt": "The kitchen before the work", "afterImageUrl": "https://example.com/after.jpg", "afterImageAlt": "The kitchen after the work"}}`. To use a pattern, insert `voyager-open/comparison-slider` as a section instead and `configure` the slider inside it.
+- **insert**: `{"post_id": 123, "item": "voyager-open/comparison-slider", "attributes": {"beforeImageUrl": "https://example.com/before.jpg", "beforeImageAlt": "The kitchen before the work", "afterImageUrl": "https://example.com/after.jpg", "afterImageAlt": "The kitchen after the work"}}`. To use a pattern, insert `voyager-open/before-after` or `voyager-open/before-after-caption` as a section instead and `configure` the slider inside it.
 - **configure**: `{"post_id": 123, "path": "2", "attributes": {"initialPosition": 30, "autoPlay": true}}`.
-- **get-post-blocks**: check that both image attributes are set and neither points at `assets/placeholders/`.
+- **get-post-blocks**: check that both image attributes are set, neither points at `assets/placeholders/` and both descriptions are filled in. `validate` does not check this block's images for a placeholder or a missing description, so check them here.
 
 The block has no bindable attribute.
 

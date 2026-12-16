@@ -125,8 +125,8 @@ $voyager_open_seed = static function (): void {
 				[
 					'<!-- wp:paragraph --><p>The block on its own. Drag the divider, or focus it and use the arrow keys.</p><!-- /wp:paragraph -->',
 					'<!-- wp:voyager-open/comparison-slider {"align":"wide","beforeImageUrl":"' . $assets . 'placeholders/image-16x9.svg","beforeImageAlt":"The space before the work","afterImageUrl":"' . $assets . 'placeholders/image-4x3.svg","afterImageAlt":"The space after the work"} /-->',
-					'<!-- wp:pattern {"slug":"voyager-open/comparison-slider"} /-->',
-					'<!-- wp:pattern {"slug":"voyager-open/comparison-slider-caption"} /-->',
+					'<!-- wp:pattern {"slug":"voyager-open/before-after"} /-->',
+					'<!-- wp:pattern {"slug":"voyager-open/before-after-caption"} /-->',
 				]
 			),
 		],

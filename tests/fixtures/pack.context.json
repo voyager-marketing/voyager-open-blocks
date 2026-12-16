@@ -9,7 +9,7 @@
 		"collectedAt": "1970-01-01T00:00:00Z",
 		"collector": "fixture",
 		"collectorVersion": "scripts/lib/pack-blocks.mjs",
-		"sourceHash": "sha256:c6839ee8c7f9ef2c69c8e468912a322d9ef7e110a6c6f23e4082f39d55430222",
+		"sourceHash": "sha256:2bf33cbec809d773b2f49e7b6af51503657cf8d2aa0fb6c998054d3b25117f53",
 		"partial": true
 	},
 	"warnings": [
@@ -127,10 +127,6 @@
 						"wide",
 						"full"
 					],
-					"color": {
-						"text": true,
-						"background": false
-					},
 					"spacing": {
 						"margin": true
 					}

@@ -73,10 +73,6 @@
 			"wide",
 			"full"
 		],
-		"color": {
-			"text": true,
-			"background": false
-		},
 		"spacing": {
 			"margin": true
 		}

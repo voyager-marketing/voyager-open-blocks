@@ -76,10 +76,6 @@ return array(
 				'wide',
 				'full'
 			),
-			'color' => array(
-				'text' => true,
-				'background' => false
-			),
 			'spacing' => array(
 				'margin' => true
 			)
