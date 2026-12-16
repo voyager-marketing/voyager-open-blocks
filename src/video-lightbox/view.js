@@ -103,8 +103,14 @@ function init( block ) {
 	close?.addEventListener( 'click', () => dialog.close() );
 
 	// A click on the backdrop lands on the dialog itself, not on what is inside it.
+	// It counts only when the press started there too, so a drag on the video's
+	// controls that ends on the backdrop does not close the dialog.
+	let pressedBackdrop = false;
+	dialog.addEventListener( 'pointerdown', ( event ) => {
+		pressedBackdrop = event.target === dialog;
+	} );
 	dialog.addEventListener( 'click', ( event ) => {
-		if ( event.target === dialog ) {
+		if ( event.target === dialog && pressedBackdrop ) {
 			dialog.close();
 		}
 	} );

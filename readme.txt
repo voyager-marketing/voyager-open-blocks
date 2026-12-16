@@ -97,7 +97,7 @@ The loop is built on two open tools from Human Made: [Wesper](https://github.com
 
 == External services ==
 
-Only the video lightbox block can contact an outside service, and only when you set its video to a YouTube or a Vimeo address. A video file on your own site makes no outside request. A page with the block makes no request to YouTube or Vimeo while it loads, while it is shown, or in the block editor. The request starts when a visitor presses the play button, which opens the video in a dialog.
+Only the video lightbox block can contact an outside service, and only when you set its video to a YouTube or a Vimeo address. A video file served from your own site makes no outside request. If the file is on another host, such as a CDN, the request goes to that host after play. A page with the block makes no request to YouTube or Vimeo while it loads, while it is shown, or in the block editor. The request starts when a visitor presses the play button, which opens the video in a dialog.
 
 = YouTube =
 
