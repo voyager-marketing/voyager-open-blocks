@@ -1,0 +1,36 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Video lightbox block",
+		"description": "voyager-open/video-lightbox: a picture with a play button that opens a video in a dialog, on its own and in both section layouts. The page makes no request to YouTube or Vimeo until you press play.",
+		"author": "voyager-marketing",
+		"categories": [
+			"Blocks"
+		]
+	},
+	"landingPage": "/voyager-open/video-lightbox/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/voyager-marketing/voyager-open-blocks",
+				"ref": "main",
+				"refType": "branch"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "voyager-open-blocks"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; require WP_PLUGIN_DIR . '/voyager-open-blocks/playground/seed.php';"
+		}
+	]
+}
