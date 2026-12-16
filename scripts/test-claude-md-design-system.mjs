@@ -33,7 +33,10 @@ test( 'CLAUDE.md names the map, the slug fixture and the design system test', ()
 		'tests/fixtures/palette-slugs.json',
 		'open-blocks-roles.test.mjs',
 	] ) {
-		assert.ok( claude.includes( name ), `CLAUDE.md does not name ${ name }` );
+		assert.ok(
+			claude.includes( name ),
+			`CLAUDE.md does not name ${ name }`
+		);
 	}
 } );
 
