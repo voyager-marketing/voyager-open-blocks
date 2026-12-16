@@ -7,7 +7,7 @@
  * conditions a block from the voyager-blocks plugin meets before it moves into
  * this pack. This test reads that section and checks that:
  *
- * - it lists exactly seven conditions, numbered 1 to 7;
+ * - it lists exactly ten conditions, numbered 1 to 10;
  * - each condition names a command;
  * - every command the section names is an npm script in package.json, run as
  *   `npm run <script>`, or a Composer script in composer.json, run as
@@ -30,7 +30,7 @@ import { test } from 'node:test';
 const root = fileURLToPath( new URL( '..', import.meta.url ) );
 
 export const HEADING = 'Promoting a block from voyager-blocks';
-export const CONDITIONS = 7;
+export const CONDITIONS = 10;
 
 /**
  * First words of a code span that reads as a command. Only `npm run` and
@@ -251,7 +251,7 @@ function planted( change ) {
 	return contributing.replace( body, change( body ) );
 }
 
-test( 'CONTRIBUTING.md has the promotion rule, seven conditions, each with a command that exists', () => {
+test( 'CONTRIBUTING.md has the promotion rule, ten conditions, each with a command that exists', () => {
 	assert.ok( scripts.npm.length > 0, 'package.json lists npm scripts' );
 	assert.ok( scripts.composer.length > 0, 'composer.json lists scripts' );
 	assert.deepEqual( problems( contributing, scripts ), [] );
@@ -271,11 +271,11 @@ test( 'plant: no section', () => {
 	] );
 } );
 
-test( 'plant: six conditions', () => {
-	const markdown = planted( ( body ) => body.replace( /^7\.\s.*\n/m, '' ) );
+test( 'plant: nine conditions', () => {
+	const markdown = planted( ( body ) => body.replace( /^10\.\s.*\n/m, '' ) );
 	assert.ok(
 		problems( markdown, scripts ).includes(
-			'the conditions are numbered [1,2,3,4,5,6], not 1 to 7'
+			'the conditions are numbered [1,2,3,4,5,6,7,8,9], not 1 to 10'
 		),
 		problems( markdown, scripts ).join( '\n' )
 	);
