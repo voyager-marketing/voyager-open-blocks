@@ -8,13 +8,14 @@
  * this pack. This test reads that section and checks that:
  *
  * - it lists exactly seven conditions, numbered 1 to 7;
- * - each condition names a command. Condition 2, no Voyager endpoint, has no
- *   command yet, so it alone may say "No command checks this yet." instead;
+ * - each condition names a command;
  * - every command the section names is an npm script in package.json, run as
  *   `npm run <script>`, or a Composer script in composer.json, run as
- *   `composer <script>`. A code span that starts like any other command (npx,
- *   node, block-runner, wp, vendor/bin/ and the rest) fails, so a check the
- *   repo does not ship can't be named;
+ *   `composer <script>`. A command that starts like any other (npx, node,
+ *   block-runner, wp, vendor/bin/ and the rest) fails, so a check the repo
+ *   does not ship can't be named. The section is read three ways: code spans,
+ *   fenced code blocks, and plain prose, where `npm run`, `composer`, `npx`,
+ *   `node <file>` and `vendor/bin/` followed by a name count as a command;
  * - it says a promoted block is rewritten, not copied, and that the lab's copy
  *   is deprecated afterwards.
  *
@@ -30,14 +31,6 @@ const root = fileURLToPath( new URL( '..', import.meta.url ) );
 
 export const HEADING = 'Promoting a block from voyager-blocks';
 export const CONDITIONS = 7;
-export const NO_COMMAND = 'No command checks this yet.';
-
-/**
- * The one condition that may say NO_COMMAND in place of a command: no request
- * to a Voyager service, which no script checks yet. Any other condition that
- * drops its commands behind the sentence fails.
- */
-export const UNCHECKED = 2;
 
 /**
  * First words of a code span that reads as a command. Only `npm run` and
@@ -45,6 +38,15 @@ export const UNCHECKED = 2;
  */
 const COMMAND_START =
 	/^(?:(?:npm|npx|pnpm|yarn|composer|node|php|phpunit|phpstan|wp|wp-scripts|git|bash|sh|block-runner|wesper)(?:\s|$)|(?:\.\/)?vendor\/bin\/\S)/;
+
+/**
+ * A command written in plain prose, outside any backticks or fence. Narrower
+ * than COMMAND_START, because words like "node", "wp" and "git" are English:
+ * a package manager and its subcommand, `node` and a file, or `vendor/bin/`
+ * and a name. Lower case only, so "a Composer script" is not a command.
+ */
+const PROSE_COMMAND =
+	/(?<![\w/.-])(?:npm run [\w:-]+|(?:npx|pnpm|yarn|composer) [a-z][\w:-]*|node [\w./-]+\.[cm]?js\b|(?:\.\/)?vendor\/bin\/[\w.-]+)/g;
 
 /**
  * The text of the section under a level-two heading, up to the next one.
@@ -95,13 +97,66 @@ export function items( body ) {
 }
 
 /**
- * Every code span in a piece of Markdown, without its backticks.
+ * Splits fenced code blocks (three backticks or three tildes)
+ * out of Markdown. An unclosed fence runs to the end of the text.
+ *
+ * @param {string} text Markdown.
+ * @return {{fenced: string[], rest: string}} Lines inside fences, and the rest.
+ */
+export function fences( text ) {
+	const fenced = [];
+	const rest = [];
+	let marker = null;
+	for ( const line of text.split( '\n' ) ) {
+		const open = line.match( /^\s*(`{3,}|~{3,})/ );
+		if ( marker === null && open ) {
+			marker = open[ 1 ][ 0 ];
+		} else if ( marker !== null && open && open[ 1 ][ 0 ] === marker ) {
+			marker = null;
+		} else if ( marker !== null ) {
+			fenced.push( line.trim() );
+		} else {
+			rest.push( line );
+		}
+	}
+	return { fenced, rest: rest.join( '\n' ) };
+}
+
+/**
+ * Every code span in a piece of Markdown, without its backticks. Fenced code
+ * blocks are not spans: see fences().
  *
  * @param {string} text Markdown.
  * @return {string[]} The spans' contents.
  */
 export function codeSpans( text ) {
-	return [ ...text.matchAll( /`([^`\n]+)`/g ) ].map( ( m ) => m[ 1 ].trim() );
+	return [ ...fences( text ).rest.matchAll( /`([^`\n]+)`/g ) ].map( ( m ) =>
+		m[ 1 ].trim()
+	);
+}
+
+/**
+ * Every command a piece of Markdown names: in code spans, in fenced blocks
+ * (a leading `$ ` is dropped) and in plain prose.
+ *
+ * @param {string} text    Markdown.
+ * @param {Object} scripts `{ npm: string[], composer: string[] }`.
+ * @return {Array<{command: string, ok: boolean}>} Each command once.
+ */
+export function commands( text, scripts ) {
+	const { fenced, rest } = fences( text );
+	const prose = rest.replace( /`[^`\n]*`/g, ' ' );
+	const spans = [
+		...codeSpans( text ),
+		...fenced.map( ( line ) => line.replace( /^\$\s+/, '' ) ),
+		...( prose.match( PROSE_COMMAND ) || [] ),
+	];
+	const named = spans.map( ( span ) => command( span, scripts ) );
+	return [
+		...new Map(
+			named.filter( Boolean ).map( ( n ) => [ n.command, n ] )
+		).values(),
+	];
 }
 
 /**
@@ -153,26 +208,12 @@ export function problems( markdown, scripts ) {
 		);
 	}
 	for ( const item of list ) {
-		const named = codeSpans( item.text )
-			.map( ( span ) => command( span, scripts ) )
-			.filter( Boolean );
-		if ( named.length ) {
-			continue;
-		}
-		if ( ! item.text.includes( NO_COMMAND ) ) {
-			found.push(
-				`condition ${ item.number } names no command and does not say "${ NO_COMMAND }"`
-			);
-		} else if ( item.number !== UNCHECKED ) {
-			found.push(
-				`condition ${ item.number } names no command, and "${ NO_COMMAND }" is allowed only in condition ${ UNCHECKED }`
-			);
+		if ( ! commands( item.text, scripts ).length ) {
+			found.push( `condition ${ item.number } names no command` );
 		}
 	}
-	for ( const named of codeSpans( body ).map( ( span ) =>
-		command( span, scripts )
-	) ) {
-		if ( named && ! named.ok ) {
+	for ( const named of commands( body, scripts ) ) {
+		if ( ! named.ok ) {
 			found.push(
 				`\`${ named.command }\` is not an npm or Composer script this repo defines`
 			);
@@ -240,7 +281,7 @@ test( 'plant: six conditions', () => {
 	);
 } );
 
-test( 'plant: a condition with no command and no "No command checks this yet."', () => {
+test( 'plant: a condition with no command', () => {
 	const markdown = planted( ( body ) =>
 		body.replace(
 			/^4\.\s.*$/m,
@@ -249,24 +290,80 @@ test( 'plant: a condition with no command and no "No command checks this yet."',
 	);
 	assert.ok(
 		problems( markdown, scripts ).includes(
-			`condition 4 names no command and does not say "${ NO_COMMAND }"`
+			'condition 4 names no command'
 		),
 		problems( markdown, scripts ).join( '\n' )
 	);
 } );
 
-test( 'plant: a condition other than 2 drops its commands behind "No command checks this yet."', () => {
+test( 'plant: a script that does not exist, in plain prose', () => {
 	const markdown = planted( ( body ) =>
 		body.replace(
-			/^1\.\s.*$/m,
-			`1. **No Orbit.** ${ NO_COMMAND } The reviewer looks for it.`
+			'A promoted block is rewritten',
+			'Run npm run ghost-check first. A promoted block is rewritten'
 		)
 	);
-	assert.ok(
-		problems( markdown, scripts ).includes(
-			`condition 1 names no command, and "${ NO_COMMAND }" is allowed only in condition ${ UNCHECKED }`
+	assert.deepEqual( problems( markdown, scripts ), [
+		'`npm run ghost-check` is not an npm or Composer script this repo defines',
+	] );
+} );
+
+test( 'plant: a Composer script that does not exist, in plain prose', () => {
+	const markdown = planted( ( body ) =>
+		body.replace(
+			'A promoted block is rewritten',
+			'Then composer ghost-lint reports it. A promoted block is rewritten'
+		)
+	);
+	assert.deepEqual( problems( markdown, scripts ), [
+		'`composer ghost-lint` is not an npm or Composer script this repo defines',
+	] );
+} );
+
+test( 'plant: a script that does not exist, in a fenced code block', () => {
+	const markdown = planted( ( body ) =>
+		body.replace(
+			'A promoted block is rewritten',
+			'```sh\n$ npm run ghost-check\n```\n\nA promoted block is rewritten'
+		)
+	);
+	assert.deepEqual( problems( markdown, scripts ), [
+		'`npm run ghost-check` is not an npm or Composer script this repo defines',
+	] );
+} );
+
+test( 'plant: a command that is no script, in a fenced code block', () => {
+	const markdown = planted( ( body ) =>
+		body.replace(
+			'A promoted block is rewritten',
+			'~~~\nnode scripts/ghost.mjs\n~~~\n\nA promoted block is rewritten'
+		)
+	);
+	assert.deepEqual( problems( markdown, scripts ), [
+		'`node scripts/ghost.mjs` is not an npm or Composer script this repo defines',
+	] );
+} );
+
+test( 'plant: a condition whose only command sits in a fence still names one', () => {
+	const markdown = planted( ( body ) =>
+		body.replace(
+			/^4\.\s.*$/m,
+			'4. **Accessible.**\n   ```sh\n   npm run design-check\n   ```'
+		)
+	);
+	assert.deepEqual( problems( markdown, scripts ), [] );
+} );
+
+test( 'prose that only sounds like a command is not one', () => {
+	const none = { npm: [], composer: [] };
+	const prose =
+		'Use a Composer script, an npm or Composer script in composer.json, node and git and wp as words.';
+	assert.deepEqual( commands( prose, none ), [] );
+	assert.deepEqual(
+		commands( 'Run `npm run x` or npm run y.', none ).map(
+			( c ) => c.command
 		),
-		problems( markdown, scripts ).join( '\n' )
+		[ 'npm run x', 'npm run y' ]
 	);
 } );
 

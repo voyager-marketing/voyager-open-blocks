@@ -77,6 +77,17 @@
  *     its known-answer test, all of its 22 cases at least: both protocol
  *     versions, the smoke runs' claims and costs, and each claim and cost
  *     rule alone.
+ * 28. The promotion rule in CONTRIBUTING.md ("Promoting a block from
+ *     voyager-blocks") passes its known-answer test, all of its 17 cases at
+ *     least: seven conditions, each naming a command, and every command named
+ *     in a code span, a fenced block or plain prose is a script this repo
+ *     defines.
+ * 29. Promotion condition 2: scripts/check-promotion-endpoint.mjs finds no
+ *     Voyager host in the pack's code, and passes its known-answer test, all
+ *     of its 11 cases at least, a host planted in each place it reads
+ *     included.
+ * 30. scripts/svn-stage.mjs passes its known-answer test, all of its 7 cases
+ *     at least.
  *
  * The site-level gate (Wesper sees every block, source and pattern) needs a
  * running site: `npm run playground -- setup`, then `npm run context`.
@@ -820,6 +831,53 @@ report(
 	'the benchmark scorer passes its known-answer test',
 	benchScoreTest.ok,
 	benchScoreTest.detail
+);
+
+// CONTRIBUTING.md's promotion rule names only commands this repo defines. The
+// test reads the section in code spans, fenced blocks and prose, and shows
+// each rule to fail on a planted fault.
+const promotionRuleTest = knownAnswer(
+	join( root, 'scripts', 'test-promotion-rule-contributing.mjs' ),
+	17
+);
+report(
+	"CONTRIBUTING.md's promotion rule passes its known-answer test, planted faults included",
+	promotionRuleTest.ok,
+	promotionRuleTest.detail
+);
+
+// Promotion condition 2, no Voyager endpoint. The command runs on the real
+// code, and its known-answer test plants a host in each place it reads.
+const endpointRun = run( [
+	join( root, 'scripts', 'check-promotion-endpoint.mjs' ),
+] );
+report(
+	'promotion condition 2: the pack names no Voyager host',
+	endpointRun.code === 0,
+	( endpointRun.code === 0 ? endpointRun.stdout : endpointRun.stderr )
+		.trim()
+		.split( '\n' )[ 0 ]
+);
+const endpointTest = knownAnswer(
+	join( root, 'scripts', 'test-promotion-rule-endpoint.mjs' ),
+	11
+);
+report(
+	'the Voyager-host check passes its known-answer test, planted hosts included',
+	endpointTest.ok,
+	endpointTest.detail
+);
+
+// scripts/svn-stage.mjs builds the tree the wordpress.org deploy commits. Its
+// known answers need no network and no SVN.
+const svnStageTest = knownAnswer(
+	join( root, 'scripts', 'test-svn-stage.mjs' ),
+	7
+);
+report(
+	'scripts/svn-stage.mjs passes its known-answer test',
+	svnStageTest.ok,
+	svnStageTest.detail
 );
 
 // npm run design-check lists the contrast pairs it lets through under the
