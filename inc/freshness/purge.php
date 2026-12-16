@@ -583,7 +583,7 @@ function urls_of( mixed $urls ): array {
  * @return list<Adapter>
  */
 function adapters(): array {
-	$found = apply_filters( ADAPTERS_FILTER, [] );
+	$found = apply_filters( ADAPTERS_FILTER, [] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The constant holds 'voyager_open_blocks_cache_adapters'.
 	$out   = [];
 
 	foreach ( is_array( $found ) ? $found : [] as $adapter ) {
@@ -615,7 +615,7 @@ function purge( ?array $plan ): bool {
 	}
 
 	$context = $plan['context'];
-	$urls    = urls_of( apply_filters( URLS_FILTER, $plan['urls'], $context ) );
+	$urls    = urls_of( apply_filters( URLS_FILTER, $plan['urls'], $context ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The constant holds 'voyager_open_blocks_purge_urls'.
 
 	if ( [] === $urls && ! $context['purge_all'] ) {
 		return false;
@@ -625,7 +625,7 @@ function purge( ?array $plan ): bool {
 		clean_post_cache( $post_id );
 	}
 
-	do_action( ACTION, $urls, $context );
+	do_action( ACTION, $urls, $context ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The constant holds 'voyager_open_blocks_purge'.
 
 	$told   = [];
 	$failed = [];

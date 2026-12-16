@@ -35,7 +35,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release download "$TAG" --pattern voyager-open-blocks.zip --dir "$RUNNER_TEMP"
 
-      # .wordpress-org/ is not committed. The script prints "no assets" when
-      # it is absent.
+      # .wordpress-org/ holds the committed icon and banner. The screenshots
+      # there are not committed: npm run screenshots writes them.
       - name: Stage and list the files
         run: node scripts/svn-stage.mjs --zip "$RUNNER_TEMP/voyager-open-blocks.zip" --out "$RUNNER_TEMP/svn" --assets .wordpress-org --tag "$TAG"
