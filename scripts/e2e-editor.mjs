@@ -56,7 +56,7 @@
  * Needs Chrome, Chromium or Edge (set CHROME_PATH to pick one) and the Node
  * in .nvmrc. The first run downloads WordPress; later runs reuse it.
  */
-import { appendFileSync, readFileSync } from 'node:fs';
+import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import {
@@ -1192,10 +1192,16 @@ async function checkPaste() {
 	const ours = patterns.filter( ( item ) =>
 		item.name.startsWith( 'voyager-open/' )
 	);
+	// One pattern per built file in patterns/, so the count follows the pack.
+	const shipped = readdirSync( join( repo, 'patterns' ) ).filter( ( file ) =>
+		file.endsWith( '.html' )
+	).length;
 	expect(
-		'e the pack registers twenty-four patterns',
-		ours.length === 24,
-		ours.map( ( item ) => item.name ).join( ', ' )
+		'e the pack registers every pattern in patterns/',
+		shipped > 0 && ours.length === shipped,
+		`${ ours.length } registered, ${ shipped } files: ${ ours
+			.map( ( item ) => item.name )
+			.join( ', ' ) }`
 	);
 
 	// Each animation's CSS loads on a page only where an icon uses it. The
