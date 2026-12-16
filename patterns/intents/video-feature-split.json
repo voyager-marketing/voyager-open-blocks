@@ -1,0 +1,158 @@
+{
+	"title": "Video feature beside text",
+	"section": "video-feature",
+	"layout": "split",
+	"description": "A section heading and one line of intro beside a video behind a picture with a play button. The page makes no request to YouTube or Vimeo until a visitor presses play.",
+	"categories": [
+		"voyager-open",
+		"media"
+	],
+	"keywords": [
+		"video",
+		"lightbox",
+		"play",
+		"youtube",
+		"vimeo",
+		"tour",
+		"introduction",
+		"beside"
+	],
+	"viewportWidth": 1280,
+	"copy_rules": {
+		"Heading": {
+			"purpose": "The section's h2: what the video is about, in a few words, such as Meet the team.",
+			"min": 3,
+			"max": 60,
+			"required": true,
+			"claim": false
+		},
+		"Intro": {
+			"purpose": "One line on what a visitor sees in the video and how long it runs. No result, saving or timeline unless the site owner gave it.",
+			"min": 20,
+			"max": 140,
+			"required": false,
+			"claim": false
+		}
+	},
+	"intent": {
+		"blocks": [
+			{
+				"block": "core/group",
+				"attrs": {
+					"tagName": "section",
+					"align": "full",
+					"metadata": {
+						"name": "Video feature"
+					},
+					"style": {
+						"spacing": {
+							"padding": {
+								"top": "var:preset|spacing|60",
+								"bottom": "var:preset|spacing|60",
+								"left": "var:preset|spacing|50",
+								"right": "var:preset|spacing|50"
+							}
+						}
+					},
+					"layout": {
+						"type": "constrained"
+					}
+				},
+				"children": [
+					{
+						"block": "core/columns",
+						"attrs": {
+							"align": "wide",
+							"verticalAlignment": "center",
+							"metadata": {
+								"name": "Columns"
+							},
+							"style": {
+								"spacing": {
+									"blockGap": {
+										"top": "var:preset|spacing|50",
+										"left": "var:preset|spacing|60"
+									}
+								}
+							}
+						},
+						"children": [
+							{
+								"block": "core/column",
+								"attrs": {
+									"verticalAlignment": "center",
+									"metadata": {
+										"name": "Text"
+									},
+									"style": {
+										"spacing": {
+											"blockGap": "var:preset|spacing|40"
+										}
+									}
+								},
+								"children": [
+									{
+										"block": "core/group",
+										"attrs": {
+											"metadata": {
+												"name": "Lead"
+											},
+											"layout": {
+												"type": "default"
+											}
+										},
+										"children": [
+											{
+												"block": "core/heading",
+												"level": 2,
+												"text": "See how we work",
+												"attrs": {
+													"metadata": {
+														"name": "Heading"
+													}
+												}
+											},
+											{
+												"block": "core/paragraph",
+												"text": "A short look at the team and the work, from the first visit to the finished job.",
+												"attrs": {
+													"metadata": {
+														"name": "Intro"
+													}
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"block": "core/column",
+								"attrs": {
+									"verticalAlignment": "center",
+									"metadata": {
+										"name": "Video column"
+									}
+								},
+								"children": [
+									{
+										"block": "voyager-open/video-lightbox",
+										"attrs": {
+											"videoSource": "self-hosted",
+											"videoUrl": "https://example.com/video.mp4",
+											"thumbnailUrl": "/voyager-open-blocks-assets/placeholders/image-16x9.svg",
+											"thumbnailAlt": "The team at work",
+											"aspectRatio": "16-9",
+											"metadata": {
+												"name": "Video"
+											}
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

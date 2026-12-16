@@ -2415,4 +2415,113 @@ return [
 			'voyager/site-data' => [ 'founded', 'rating', 'review_count' ],
 		],
 	],
+	'voyager-open/video-feature-split' => [
+		'args' => [
+			'title' => 'Video feature beside text',
+			'description' => 'A section heading and one line of intro beside a video behind a picture with a play button. The page makes no request to YouTube or Vimeo until a visitor presses play.',
+			'content' => '<!-- wp:group {"tagName":"section","metadata":{"name":"Video feature"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)"><!-- wp:columns {"verticalAlignment":"center","metadata":{"name":"Columns"},"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","metadata":{"name":"Text"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:group {"metadata":{"name":"Lead"},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"metadata":{"name":"Heading"}} -->
+<h2 class="wp-block-heading">See how we work</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"metadata":{"name":"Intro"}} -->
+<p>A short look at the team and the work, from the first visit to the finished job.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","metadata":{"name":"Video column"}} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:voyager-open/video-lightbox {"videoSource":"self-hosted","videoUrl":"https://example.com/video.mp4","thumbnailUrl":"/voyager-open-blocks-assets/placeholders/image-16x9.svg","thumbnailAlt":"The team at work","metadata":{"name":"Video"}} /--></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></section>
+<!-- /wp:group -->
+',
+			'categories' => [ 'voyager-open', 'media' ],
+			'keywords' => [
+				'video',
+				'lightbox',
+				'play',
+				'youtube',
+				'vimeo',
+				'tour',
+				'introduction',
+				'beside',
+			],
+			'blockTypes' => [],
+			'viewportWidth' => 1280,
+		],
+		'section' => 'video-feature',
+		'layout' => 'split',
+		'copy_rules' => [
+			'Heading' => [
+				'purpose' => 'The section\'s h2: what the video is about, in a few words, such as Meet the team.',
+				'min' => 3,
+				'max' => 60,
+				'required' => true,
+				'claim' => false,
+			],
+			'Intro' => [
+				'purpose' => 'One line on what a visitor sees in the video and how long it runs. No result, saving or timeline unless the site owner gave it.',
+				'min' => 20,
+				'max' => 140,
+				'required' => false,
+				'claim' => false,
+			],
+		],
+		'bindings' => [],
+	],
+	'voyager-open/video-feature' => [
+		'args' => [
+			'title' => 'Video feature',
+			'description' => 'A section heading and one line of intro above a video behind a picture with a play button. The page makes no request to YouTube or Vimeo until a visitor presses play.',
+			'content' => '<!-- wp:group {"tagName":"section","metadata":{"name":"Video feature"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)"><!-- wp:group {"metadata":{"name":"Lead"},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"metadata":{"name":"Heading"}} -->
+<h2 class="wp-block-heading">See how we work</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"metadata":{"name":"Intro"}} -->
+<p>A short look at the team and the work, from the first visit to the finished job.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:voyager-open/video-lightbox {"videoSource":"self-hosted","videoUrl":"https://example.com/video.mp4","thumbnailUrl":"/voyager-open-blocks-assets/placeholders/image-16x9.svg","thumbnailAlt":"The team at work","align":"wide","metadata":{"name":"Video"}} /--></section>
+<!-- /wp:group -->
+',
+			'categories' => [ 'voyager-open', 'media' ],
+			'keywords' => [
+				'video',
+				'lightbox',
+				'play',
+				'youtube',
+				'vimeo',
+				'tour',
+				'introduction',
+			],
+			'blockTypes' => [],
+			'viewportWidth' => 1280,
+		],
+		'section' => 'video-feature',
+		'layout' => 'stacked',
+		'copy_rules' => [
+			'Heading' => [
+				'purpose' => 'The section\'s h2: what the video is about, in a few words, such as Meet the team.',
+				'min' => 3,
+				'max' => 60,
+				'required' => true,
+				'claim' => false,
+			],
+			'Intro' => [
+				'purpose' => 'One line on what a visitor sees in the video and how long it runs. No result, saving or timeline unless the site owner gave it.',
+				'min' => 20,
+				'max' => 140,
+				'required' => false,
+				'claim' => false,
+			],
+		],
+		'bindings' => [],
+	],
 ];

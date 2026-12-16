@@ -72,7 +72,7 @@ $voyager_open_seed = static function (): void {
 
 	$hub = $upsert( 'voyager-open', 'Voyager Open Blocks', '' );
 
-	// The pack's own placeholder pictures, for the slider's two images.
+	// The pack's own placeholder pictures, for the slider's two images and the video lightbox's picture.
 	$assets = plugins_url( 'assets/', VOYAGER_OPEN_BLOCKS_FILE );
 
 	$demos = [
@@ -127,6 +127,19 @@ $voyager_open_seed = static function (): void {
 					'<!-- wp:voyager-open/comparison-slider {"align":"wide","beforeImageUrl":"' . $assets . 'placeholders/image-16x9.svg","beforeImageAlt":"The space before the work","afterImageUrl":"' . $assets . 'placeholders/image-4x3.svg","afterImageAlt":"The space after the work"} /-->',
 					'<!-- wp:pattern {"slug":"voyager-open/before-after"} /-->',
 					'<!-- wp:pattern {"slug":"voyager-open/before-after-caption"} /-->',
+				]
+			),
+		],
+		// The video lightbox on its own, then in both layouts: above the text, then beside it. Self-hosted, so nothing leaves the site. The seed has no video file, so the dialog opens on an empty player until a clip is set.
+		'video-lightbox'  => [
+			'Video lightbox',
+			implode(
+				"\n\n",
+				[
+					'<!-- wp:paragraph --><p>The block on its own. The page makes no request to YouTube or Vimeo until a visitor presses play. Set a YouTube, Vimeo or video file address in the block to try it.</p><!-- /wp:paragraph -->',
+					'<!-- wp:voyager-open/video-lightbox {"align":"wide","videoSource":"self-hosted","videoUrl":"' . $assets . 'placeholders/image-16x9.svg","thumbnailUrl":"' . $assets . 'placeholders/image-16x9.svg","thumbnailAlt":"The team at work"} /-->',
+					'<!-- wp:pattern {"slug":"voyager-open/video-feature"} /-->',
+					'<!-- wp:pattern {"slug":"voyager-open/video-feature-split"} /-->',
 				]
 			),
 		],

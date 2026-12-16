@@ -9,7 +9,7 @@
 		"collectedAt": "1970-01-01T00:00:00Z",
 		"collector": "fixture",
 		"collectorVersion": "scripts/lib/pack-blocks.mjs",
-		"sourceHash": "sha256:2bf33cbec809d773b2f49e7b6af51503657cf8d2aa0fb6c998054d3b25117f53",
+		"sourceHash": "sha256:b3d702dce296c12ccc175ba17b0231881c3cc52d6fb5640c303c01447568e506",
 		"partial": true
 	},
 	"warnings": [
@@ -331,6 +331,70 @@
 					"spacing": {
 						"margin": true,
 						"padding": true
+					}
+				},
+				"source": "plugin",
+				"parent": null,
+				"ancestor": null
+			},
+			{
+				"name": "voyager-open/video-lightbox",
+				"apiVersion": 3,
+				"title": "Video lightbox",
+				"category": "media",
+				"attributes": {
+					"videoSource": {
+						"type": "string",
+						"default": "youtube",
+						"enum": [
+							"youtube",
+							"vimeo",
+							"self-hosted"
+						]
+					},
+					"videoUrl": {
+						"type": "string",
+						"default": "",
+						"role": "content"
+					},
+					"thumbnailId": {
+						"type": "number"
+					},
+					"thumbnailUrl": {
+						"type": "string",
+						"default": "",
+						"role": "content"
+					},
+					"thumbnailAlt": {
+						"type": "string",
+						"default": "",
+						"role": "content"
+					},
+					"playLabel": {
+						"type": "string",
+						"default": "",
+						"role": "content"
+					},
+					"aspectRatio": {
+						"type": "string",
+						"default": "16-9",
+						"enum": [
+							"16-9",
+							"4-3",
+							"1-1",
+							"21-9"
+						]
+					}
+				},
+				"supports": {
+					"html": false,
+					"anchor": true,
+					"align": [
+						"wide",
+						"full"
+					],
+					"spacing": {
+						"margin": true
 					}
 				},
 				"source": "plugin",

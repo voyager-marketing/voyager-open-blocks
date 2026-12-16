@@ -363,5 +363,92 @@ Your third fact'
 		),
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
+	),
+	'video-lightbox' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'voyager-open/video-lightbox',
+		'version' => '0.1.0',
+		'title' => 'Video lightbox',
+		'category' => 'media',
+		'icon' => 'format-video',
+		'description' => 'A picture with a play button. The video opens in a dialog when a visitor presses play, and the page makes no request to YouTube or Vimeo before that. Plays YouTube, Vimeo or a video file on your own site.',
+		'keywords' => array(
+			'video',
+			'lightbox',
+			'modal',
+			'youtube',
+			'vimeo',
+			'play'
+		),
+		'textdomain' => 'voyager-open-blocks',
+		'attributes' => array(
+			'videoSource' => array(
+				'type' => 'string',
+				'default' => 'youtube',
+				'enum' => array(
+					'youtube',
+					'vimeo',
+					'self-hosted'
+				)
+			),
+			'videoUrl' => array(
+				'type' => 'string',
+				'default' => '',
+				'role' => 'content'
+			),
+			'thumbnailId' => array(
+				'type' => 'number'
+			),
+			'thumbnailUrl' => array(
+				'type' => 'string',
+				'default' => '',
+				'role' => 'content'
+			),
+			'thumbnailAlt' => array(
+				'type' => 'string',
+				'default' => '',
+				'role' => 'content'
+			),
+			'playLabel' => array(
+				'type' => 'string',
+				'default' => '',
+				'role' => 'content'
+			),
+			'aspectRatio' => array(
+				'type' => 'string',
+				'default' => '16-9',
+				'enum' => array(
+					'16-9',
+					'4-3',
+					'1-1',
+					'21-9'
+				)
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'videoSource' => 'self-hosted',
+				'videoUrl' => 'https://example.com/video.mp4',
+				'thumbnailUrl' => 'https://example.com/thumbnail.jpg',
+				'thumbnailAlt' => 'The team at work on a kitchen remodel'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js',
+		'render' => 'file:./render.php'
 	)
 );
