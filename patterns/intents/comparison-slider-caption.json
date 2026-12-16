@@ -1,0 +1,112 @@
+{
+	"title": "Before and after slider with a caption",
+	"section": "comparison-slider",
+	"layout": "caption",
+	"description": "Two pictures of the same job with a divider to drag between them, the slider first at wide width and one line of caption under it, with one button.",
+	"categories": [
+		"voyager-open",
+		"media"
+	],
+	"keywords": [
+		"before and after",
+		"comparison",
+		"slider",
+		"results",
+		"gallery",
+		"transformation",
+		"portfolio",
+		"caption"
+	],
+	"viewportWidth": 1280,
+	"copy_rules": {
+		"Caption": {
+			"purpose": "One line under the pictures about the job shown: what it was and what was done. No result, saving or timeline unless the site owner gave it.",
+			"min": 20,
+			"max": 140,
+			"required": false,
+			"claim": false
+		},
+		"Primary button": {
+			"purpose": "The section's one action, as what happens when it is pressed, such as Ask for a quote.",
+			"min": 2,
+			"max": 24,
+			"required": false,
+			"claim": false
+		}
+	},
+	"intent": {
+		"blocks": [
+			{
+				"block": "core/group",
+				"attrs": {
+					"tagName": "section",
+					"align": "full",
+					"metadata": {
+						"name": "Before and after"
+					},
+					"style": {
+						"spacing": {
+							"padding": {
+								"top": "var:preset|spacing|60",
+								"bottom": "var:preset|spacing|60",
+								"left": "var:preset|spacing|50",
+								"right": "var:preset|spacing|50"
+							}
+						}
+					},
+					"layout": {
+						"type": "constrained"
+					}
+				},
+				"children": [
+					{
+						"block": "voyager-open/comparison-slider",
+						"attrs": {
+							"align": "wide",
+							"beforeImageUrl": "/voyager-open-blocks-assets/placeholders/image-16x9.svg",
+							"beforeImageAlt": "The space before the work",
+							"afterImageUrl": "/voyager-open-blocks-assets/placeholders/image-4x3.svg",
+							"afterImageAlt": "The space after the work",
+							"initialPosition": 50,
+							"showLabels": true,
+							"beforeLabel": "Before",
+							"afterLabel": "After",
+							"metadata": {
+								"name": "Slider"
+							}
+						}
+					},
+					{
+						"block": "core/paragraph",
+						"text": "One line on the job shown: what it was and what was done.",
+						"attrs": {
+							"metadata": {
+								"name": "Caption"
+							}
+						}
+					},
+					{
+						"block": "core/buttons",
+						"attrs": {
+							"metadata": {
+								"name": "Buttons"
+							}
+						},
+						"children": [
+							{
+								"block": "core/button",
+								"text": "Ask for a quote",
+								"url": "/contact/",
+								"attrs": {
+									"metadata": {
+										"name": "Primary button"
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

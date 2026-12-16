@@ -1,0 +1,115 @@
+/**
+ * voyager-open/comparison-slider: front end and editor.
+ *
+ * The position is one number, --voyager-open-position (0 to 100). The before
+ * image is clipped to it and the divider sits at it. Registering it as a
+ * number lets the Web Animations API sweep it for the optional intro.
+ */
+@property --voyager-open-position {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 50;
+}
+
+.wp-block-voyager-open-comparison-slider {
+	margin-block: 0;
+
+	.wp-block-voyager-open-comparison-slider__stage {
+		position: relative;
+		overflow: hidden;
+		line-height: 0;
+		user-select: none;
+	}
+
+	.wp-block-voyager-open-comparison-slider__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		pointer-events: none;
+
+		&.is-before {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+			object-fit: cover;
+			clip-path: inset(0 calc(100% - var(--voyager-open-position) * 1%) 0 0);
+		}
+	}
+
+	// The native control covers the whole picture, so a drag anywhere moves it
+	// and the arrow keys, Home and End work with no script. Vertical scroll
+	// stays with the page on a touch screen.
+	.wp-block-voyager-open-comparison-slider__range {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		opacity: 0;
+		cursor: ew-resize;
+		touch-action: pan-y;
+		appearance: none;
+		background: transparent;
+	}
+
+	.wp-block-voyager-open-comparison-slider__divider {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(var(--voyager-open-position) * 1%);
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 3px;
+		transform: translateX(-50%);
+		background: var(--wp--preset--color--base, #fff);
+		pointer-events: none;
+	}
+
+	.wp-block-voyager-open-comparison-slider__handle {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		background: var(--wp--preset--color--base, #fff);
+		color: var(--wp--preset--color--contrast, #111);
+
+		svg {
+			width: 55%;
+			height: 55%;
+		}
+	}
+
+	.wp-block-voyager-open-comparison-slider__range:focus-visible ~ .wp-block-voyager-open-comparison-slider__divider .wp-block-voyager-open-comparison-slider__handle {
+		outline: 3px solid var(--wp--preset--color--contrast, #111);
+		outline-offset: 2px;
+	}
+
+	.wp-block-voyager-open-comparison-slider__label {
+		position: absolute;
+		bottom: 1rem;
+		z-index: 1;
+		padding: 0.25rem 0.75rem;
+		border-radius: 4px;
+		background: var(--wp--preset--color--contrast, #111);
+		color: var(--wp--preset--color--base, #fff);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		line-height: 1.4;
+		pointer-events: none;
+
+		&.is-before {
+			left: 1rem;
+		}
+
+		&.is-after {
+			right: 1rem;
+		}
+	}
+}

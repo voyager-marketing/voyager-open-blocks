@@ -1,0 +1,97 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "voyager-open/comparison-slider",
+  "version": "0.1.0",
+  "title": "Before and after slider",
+  "category": "media",
+  "icon": "image-flip-horizontal",
+  "description": "Two images of the same scene, one over the other. A divider reveals the before image on one side and the after image on the other. Drag it, or focus it and use the arrow keys.",
+  "keywords": [
+    "before",
+    "after",
+    "comparison",
+    "slider",
+    "image",
+    "reveal"
+  ],
+  "textdomain": "voyager-open-blocks",
+  "attributes": {
+    "beforeImageId": {
+      "type": "number"
+    },
+    "beforeImageUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "beforeImageAlt": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "afterImageId": {
+      "type": "number"
+    },
+    "afterImageUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "afterImageAlt": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "initialPosition": {
+      "type": "number",
+      "default": 50
+    },
+    "showLabels": {
+      "type": "boolean",
+      "default": true
+    },
+    "beforeLabel": {
+      "type": "string",
+      "default": "Before",
+      "role": "content"
+    },
+    "afterLabel": {
+      "type": "string",
+      "default": "After",
+      "role": "content"
+    },
+    "autoPlay": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "text": true,
+      "background": false
+    },
+    "spacing": {
+      "margin": true
+    }
+  },
+  "example": {
+    "attributes": {
+      "beforeImageUrl": "https://example.com/before.jpg",
+      "beforeImageAlt": "The room before the work",
+      "afterImageUrl": "https://example.com/after.jpg",
+      "afterImageAlt": "The room after the work"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}
