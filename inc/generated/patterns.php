@@ -20,6 +20,135 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return [
+	'voyager-open/animated-section-split' => [
+		'args' => [
+			'title' => 'Animated section beside text',
+			'description' => 'A section whose heading sits beside one line and a button, in two columns that stack on a phone. The two columns ease into place as the section scrolls into view, inside the animated section block. With motion off the content is in place.',
+			'content' => '<!-- wp:group {"tagName":"section","metadata":{"name":"Animated section"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)"><!-- wp:voyager-open/animated-section {"animation":"scale","metadata":{"name":"Animated content"}} -->
+<!-- wp:columns {"verticalAlignment":"center","metadata":{"name":"Columns"},"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","metadata":{"name":"Heading column"}} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:heading {"metadata":{"name":"Heading"}} -->
+<h2 class="wp-block-heading">A section that moves into place</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","metadata":{"name":"Text column"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
+<div class="wp-block-column is-vertically-aligned-center"><!-- wp:paragraph {"metadata":{"name":"Body"}} -->
+<p>It eases in as a visitor scrolls to it. Without motion, or without the effect, the same words are already there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"metadata":{"name":"Buttons"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"name":"Primary button"}} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Ask for a quote</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+<!-- /wp:voyager-open/animated-section --></section>
+<!-- /wp:group -->
+',
+			'categories' => [ 'voyager-open', 'text' ],
+			'keywords' => [
+				'animated',
+				'reveal',
+				'fade',
+				'scroll',
+				'introduction',
+				'call to action',
+				'columns',
+			],
+			'blockTypes' => [],
+			'viewportWidth' => 1280,
+		],
+		'section' => 'animated-section',
+		'layout' => 'split',
+		'copy_rules' => [
+			'Heading' => [
+				'purpose' => 'The section\'s h2: what the section is about, in a few words.',
+				'min' => 5,
+				'max' => 60,
+				'required' => true,
+				'claim' => false,
+			],
+			'Body' => [
+				'purpose' => 'One line that follows the heading. No price, rating, licence or promise unless the owner gave it.',
+				'min' => 20,
+				'max' => 160,
+				'required' => true,
+				'claim' => false,
+			],
+			'Primary button' => [
+				'purpose' => 'The section\'s one action, as what happens when it is pressed, such as Ask for a quote.',
+				'min' => 2,
+				'max' => 24,
+				'required' => false,
+				'claim' => false,
+			],
+		],
+		'bindings' => [],
+	],
+	'voyager-open/animated-section' => [
+		'args' => [
+			'title' => 'Animated section',
+			'description' => 'A section whose heading, one line and button ease into place as it scrolls into view, one under another at wide width, inside the animated section block. With motion off the content is in place.',
+			'content' => '<!-- wp:group {"tagName":"section","metadata":{"name":"Animated section"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)"><!-- wp:voyager-open/animated-section {"animation":"slide-up","metadata":{"name":"Animated content"}} -->
+<!-- wp:heading {"metadata":{"name":"Heading"}} -->
+<h2 class="wp-block-heading">A section that moves into place</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"metadata":{"name":"Body"}} -->
+<p>It eases in as a visitor scrolls to it. Without motion, or without the effect, the same words are already there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"metadata":{"name":"Buttons"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"name":"Primary button"}} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Ask for a quote</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+<!-- /wp:voyager-open/animated-section --></section>
+<!-- /wp:group -->
+',
+			'categories' => [ 'voyager-open', 'text' ],
+			'keywords' => [
+				'animated',
+				'reveal',
+				'fade',
+				'scroll',
+				'introduction',
+				'call to action',
+			],
+			'blockTypes' => [],
+			'viewportWidth' => 1280,
+		],
+		'section' => 'animated-section',
+		'layout' => 'stacked',
+		'copy_rules' => [
+			'Heading' => [
+				'purpose' => 'The section\'s h2: what the section is about, in a few words.',
+				'min' => 5,
+				'max' => 60,
+				'required' => true,
+				'claim' => false,
+			],
+			'Body' => [
+				'purpose' => 'One line that follows the heading. No price, rating, licence or promise unless the owner gave it.',
+				'min' => 20,
+				'max' => 160,
+				'required' => true,
+				'claim' => false,
+			],
+			'Primary button' => [
+				'purpose' => 'The section\'s one action, as what happens when it is pressed, such as Ask for a quote.',
+				'min' => 2,
+				'max' => 24,
+				'required' => false,
+				'claim' => false,
+			],
+		],
+		'bindings' => [],
+	],
 	'voyager-open/before-after-caption' => [
 		'args' => [
 			'title' => 'Before and after slider with a caption',

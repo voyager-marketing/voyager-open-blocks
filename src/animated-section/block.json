@@ -1,0 +1,69 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "voyager-open/animated-section",
+	"version": "0.1.0",
+	"title": "Animated section",
+	"category": "design",
+	"icon": "image-flip-vertical",
+	"description": "A section that fades, slides up or scales into place as it scrolls into view. CSS only, with no script. The content shows in full with JavaScript off and when a visitor has asked for less motion.",
+	"keywords": [
+		"animation",
+		"animated",
+		"reveal",
+		"scroll",
+		"fade",
+		"section"
+	],
+	"textdomain": "voyager-open-blocks",
+	"attributes": {
+		"animation": {
+			"type": "string",
+			"default": "fade",
+			"enum": [
+				"fade",
+				"slide-up",
+				"scale"
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"example": {
+		"attributes": {
+			"animation": "slide-up"
+		},
+		"innerBlocks": [
+			{
+				"name": "core/heading",
+				"attributes": {
+					"content": "A section that moves into place"
+				}
+			},
+			{
+				"name": "core/paragraph",
+				"attributes": {
+					"content": "Its content is on the page whether or not the animation runs."
+				}
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}
