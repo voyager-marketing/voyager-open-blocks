@@ -246,6 +246,19 @@ function serializeAttributes( attrs ) {
  * @return {string} `<!-- wp:<name> {...} /-->`.
  */
 export function packBlockMarkup( json, attrs = {} ) {
+	return `<!-- wp:${ json.name }${ packBlockComment( json, attrs ) } /-->`;
+}
+
+/**
+ * The attributes part of a pack block's comment, with its leading space, or
+ * an empty string when it has none. packBlockMarkup() and packBlockWrapper()
+ * share it.
+ *
+ * @param {Object} json  The block's block.json.
+ * @param {Object} attrs The node's attributes.
+ * @return {string} ` {...}` or ``.
+ */
+function packBlockComment( json, attrs = {} ) {
 	const declared = json.attributes || {};
 	const ordered = {};
 	for ( const [ key, schema ] of Object.entries( declared ) ) {
@@ -269,14 +282,47 @@ export function packBlockMarkup( json, attrs = {} ) {
 			ordered[ key ] = value;
 		}
 	}
-	const comment = Object.keys( ordered ).length
+	return Object.keys( ordered ).length
 		? ` ${ serializeAttributes( ordered ) }`
 		: '';
-	return `<!-- wp:${ json.name }${ comment } /-->`;
+}
+
+/**
+ * The opening and closing comments of a pack block that holds inner blocks,
+ * which a dynamic block saving `<InnerBlocks.Content />` writes: the comment
+ * pair around its children and nothing else.
+ *
+ * @param {Object} json  The block's block.json.
+ * @param {Object} attrs The node's attributes.
+ * @return {{open: string, close: string}} `<!-- wp:<name> {...} -->` and `<!-- /wp:<name> -->`.
+ */
+export function packBlockWrapper( json, attrs = {} ) {
+	return {
+		open: `<!-- wp:${ json.name }${ packBlockComment( json, attrs ) } -->`,
+		close: `<!-- /wp:${ json.name } -->`,
+	};
+}
+
+/**
+ * Whether a pack block holds inner blocks. block.json says so with
+ * `example.innerBlocks`, the field WordPress reads to preview a block's inner
+ * blocks, so a block that lists none takes no children.
+ *
+ * @param {Object} json The block's block.json.
+ * @return {boolean} True when the block lists inner blocks in its example.
+ */
+export function holdsInnerBlocks( json ) {
+	return (
+		Array.isArray( json?.example?.innerBlocks ) &&
+		json.example.innerBlocks.length > 0
+	);
 }
 
 /** The core block that stands in for a pack block while Block Runner assembles. */
 const STAND_IN = 'core/latest-posts';
+
+/** The core block that stands in for a pack block that holds inner blocks. */
+const WRAPPER_STAND_IN = 'core/group';
 
 /**
  * Put a stand-in in each pack block's place in an intent tree, for
@@ -284,11 +330,14 @@ const STAND_IN = 'core/latest-posts';
  *
  * The stand-in is a dynamic core block, which saves its comment alone, as a
  * pack block does, labelled with a marker no intent uses. restorePackBlocks()
- * swaps each one's comment for the pack block's own.
+ * swaps each one's comment for the pack block's own. A pack block that holds
+ * inner blocks (holdsInnerBlocks()) is stood in by a `core/group` carrying
+ * its children instead, and restorePackBlocks() swaps the group's opening and
+ * closing comments.
  *
  * @param {Object[]}            nodes  Intent nodes.
  * @param {Map<string, Object>} byName Pack block name => its block.json.
- * @return {{nodes: Object[], placed: {marker: string, markup: string}[], problems: string[]}} The tree to assemble, what goes back where, and anything wrong with a pack node.
+ * @return {{nodes: Object[], placed: {marker: string, markup?: string, wrapper?: {open: string, close: string}}[], problems: string[]}} The tree to assemble, what goes back where, and anything wrong with a pack node.
  */
 export function standInPackBlocks( nodes, byName ) {
 	const placed = [];
@@ -305,7 +354,12 @@ export function standInPackBlocks( nodes, byName ) {
 						}
 					: node;
 			}
-			if ( node.children?.length || node.text !== undefined ) {
+			const wraps =
+				holdsInnerBlocks( json ) && Boolean( node.children?.length );
+			if (
+				node.text !== undefined ||
+				( node.children?.length && ! wraps )
+			) {
 				problems.push(
 					`${ at }: ${ node.block } is dynamic and saves no content, so it takes no children or text`
 				);
@@ -314,6 +368,17 @@ export function standInPackBlocks( nodes, byName ) {
 				problems.push( `${ at }: ${ problem }` );
 			}
 			const marker = `voyager-open-pack-block-${ placed.length }`;
+			if ( wraps ) {
+				placed.push( {
+					marker,
+					wrapper: packBlockWrapper( json, node.attrs ),
+				} );
+				return {
+					block: WRAPPER_STAND_IN,
+					attrs: { metadata: { name: marker } },
+					children: walk( node.children, `${ at }.children` ),
+				};
+			}
 			placed.push( {
 				marker,
 				markup: packBlockMarkup( json, node.attrs ),
@@ -324,16 +389,85 @@ export function standInPackBlocks( nodes, byName ) {
 }
 
 /**
- * Swap each stand-in's comment in assembled markup for its pack block's.
+ * Swap a wrapper stand-in's comments for its pack block's, in assembled
+ * markup. The stand-in is a `core/group` labelled with the marker. Its
+ * opening comment and `<div>` are replaced by the pack block's opening
+ * comment, and the `</div>` and closing comment that match it, found by
+ * counting the groups inside it, by the pack block's closing comment. The
+ * children stay as assembled.
  *
- * @param {string}                             markup Assembled markup.
- * @param {{marker: string, markup: string}[]} placed What standInPackBlocks() put in.
+ * @param {string}                        markup  Assembled markup.
+ * @param {string}                        marker  The stand-in's label.
+ * @param {{open: string, close: string}} wrapper The pack block's comments.
+ * @return {{markup: string, problem: string|null}} The markup, and what went wrong when it is unchanged.
+ */
+function restoreWrapper( markup, marker, wrapper ) {
+	const open = `<!-- wp:group ${ serializeAttributes( {
+		metadata: { name: marker },
+	} ) } -->\n<div class="wp-block-group">`;
+	const start = markup.indexOf( open );
+	if ( start < 0 || markup.indexOf( open, start + 1 ) >= 0 ) {
+		return {
+			markup,
+			problem: `the stand-in for ${ wrapper.open } is not in the assembled markup exactly once`,
+		};
+	}
+	const tag = /<!-- (\/?)wp:group[ >{]/g;
+	tag.lastIndex = start + open.length;
+	let depth = 1;
+	let match;
+	while ( ( match = tag.exec( markup ) ) !== null ) {
+		depth += match[ 1 ] ? -1 : 1;
+		if ( depth === 0 ) {
+			break;
+		}
+	}
+	const end = '</div>\n<!-- /wp:group -->';
+	const closeAt = match ? match.index - '</div>\n'.length : -1;
+	if ( ! match || markup.slice( closeAt, closeAt + end.length ) !== end ) {
+		return {
+			markup,
+			problem: `the stand-in for ${ wrapper.open } has no closing comment where its group ends`,
+		};
+	}
+	return {
+		markup:
+			markup.slice( 0, start ) +
+			wrapper.open +
+			'\n' +
+			markup.slice( start + open.length, closeAt ) +
+			'\n' +
+			wrapper.close +
+			markup.slice( closeAt + end.length ),
+		problem: null,
+	};
+}
+
+/**
+ * Swap each stand-in's comment for its pack block's, which for a pack block
+ * that holds inner blocks means its opening and closing comments around the
+ * children (see restoreWrapper()).
+ *
+ * @param {string}                                                                       markup Assembled markup.
+ * @param {{marker: string, markup?: string, wrapper?: {open: string, close: string}}[]} placed What standInPackBlocks() put in.
  * @return {{markup: string, problems: string[]}} The markup, and a line for each stand-in not found exactly once.
  */
 export function restorePackBlocks( markup, placed ) {
 	const problems = [];
 	let out = markup;
-	for ( const { marker, markup: block } of placed ) {
+	// Outer first, in the order standInPackBlocks() placed them. A wrapper's
+	// closing comment is found by counting the groups inside it, and a wrapper
+	// inside it is a group whether or not it is restored yet.
+	for ( const { marker, markup: block, wrapper } of placed ) {
+		if ( wrapper ) {
+			const done = restoreWrapper( out, marker, wrapper );
+			if ( done.problem ) {
+				problems.push( done.problem );
+				continue;
+			}
+			out = done.markup;
+			continue;
+		}
 		const comment = `<!-- wp:${ STAND_IN.replace( /^core\//, '' ) } ${ serializeAttributes(
 			{ metadata: { name: marker } }
 		) } /-->`;

@@ -1,6 +1,6 @@
 ---
 name: voyager-open-animated-section
-description: Place and configure the voyager-open/animated-section block, a wrapper that fades, slides up or scales its inner blocks into place as they scroll into view, in CSS alone, and its pattern. Use when a section should ease in on scroll and the site runs the Voyager Open Blocks pack, especially when the content must be readable with JavaScript off and with motion off. Covers the attribute, where it goes and what to leave out.
+description: Place and configure the voyager-open/animated-section block, a wrapper that fades, slides up or scales its inner blocks into place as they scroll into view, in CSS alone, and its two patterns. Use when a section should ease in on scroll and the site runs the Voyager Open Blocks pack, especially when the content must be readable with JavaScript off and with motion off. Covers the attribute, where it goes and what to leave out.
 license: GPL-2.0-or-later
 ---
 
@@ -55,9 +55,10 @@ The lab copy in voyager-blocks ran on GSAP and had seventeen presets with a dura
 
 | Pattern | Layout |
 |---|---|
-| `voyager-open/animated-section` | A heading, one line and one button in an animated section, centred at wide width. |
+| `voyager-open/animated-section` | A heading, one line and one button in an animated section, one under another at wide width. |
+| `voyager-open/animated-section-split` | The heading in one column, the line and the button in the other. |
 
-Replace the heading, the line and the button's text and link.
+Replace the heading, the line and the button's text and link in either layout.
 
 ## The loop
 
@@ -67,7 +68,7 @@ This is route 2, with a shell and Node. In the Wesper manifest, confirm `voyager
 
 This is route 1: the abilities, over MCP or REST, with no markup to write.
 
-- **insert**: `{"post_id": 123, "item": "voyager-open/animated-section", "attributes": {"animation": "slide-up"}}`, then insert the blocks it should hold inside it. To use the pattern, insert `voyager-open/animated-section` as a section and `configure` the heading, line and button inside it.
+- **insert**: `{"post_id": 123, "item": "voyager-open/animated-section", "attributes": {"animation": "slide-up"}}`, then insert the blocks it should hold inside it. To use a pattern, insert `voyager-open/animated-section` or `voyager-open/animated-section-split` as a section and `configure` the heading, line and button inside it.
 - **configure**: `{"post_id": 123, "path": "2", "attributes": {"animation": "scale"}}`.
 - **get-post-blocks**: check that `animation` is one of the three values.
 
@@ -75,4 +76,4 @@ The block has no bindable attribute.
 
 ## Try it
 
-`blueprints/animated-section.json` opens a Playground page with each entrance, a screen apart, and the pattern. Scroll to play them. Turn motion off in your system settings and the same page shows every section in place.
+`blueprints/animated-section.json` opens a Playground page with each entrance, a screen apart, and both patterns. Scroll to play them. Turn motion off in your system settings and the same page shows every section in place.

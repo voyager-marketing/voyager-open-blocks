@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Animated section block",
-		"description": "voyager-open/animated-section: a section that fades, slides up or scales into place as it scrolls into view, on its own with each entrance and as a pattern. CSS only, with no script.",
+		"description": "voyager-open/animated-section: a section that fades, slides up or scales into place as it scrolls into view, on its own with each entrance and in two pattern layouts. CSS only, with no script.",
 		"author": "voyager-marketing",
 		"categories": [
 			"Blocks"

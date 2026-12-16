@@ -51,6 +51,7 @@
 		"changelog:fold": "node scripts/fold-unreleased.mjs",
 		"test:fold": "node --test scripts/test-fold-unreleased.mjs",
 		"test:cache-check": "node --test scripts/test-cache-check.mjs",
+		"test:pack-blocks": "node --test scripts/test-pack-blocks.mjs",
 		"test:readme-directory": "node --test scripts/test-readme-directory.mjs",
 		"cache-check": "node scripts/cache-check.mjs",
 		"check:schema": "node scripts/schema-check.mjs",

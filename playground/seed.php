@@ -158,6 +158,8 @@ $voyager_open_seed = static function (): void {
 					'<!-- wp:voyager-open/animated-section {"animation":"scale","align":"wide"} --><!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Scale</h2><!-- /wp:heading --><!-- wp:paragraph --><p>The section fades in as it grows to full size.</p><!-- /wp:paragraph --><!-- /wp:voyager-open/animated-section -->',
 					'<!-- wp:spacer {"height":"80vh"} --><div style="height:80vh" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
 					'<!-- wp:pattern {"slug":"voyager-open/animated-section"} /-->',
+					'<!-- wp:spacer {"height":"80vh"} --><div style="height:80vh" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
+					'<!-- wp:pattern {"slug":"voyager-open/animated-section-split"} /-->',
 				]
 			),
 		],

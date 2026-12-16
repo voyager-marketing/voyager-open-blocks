@@ -1,6 +1,8 @@
 {
 	"title": "Animated section",
-	"description": "A section whose heading, one line and button ease into place as it scrolls into view: the heading, one line of copy and one button, inside the animated section block, centred at wide width. With motion off the content is in place.",
+	"section": "animated-section",
+	"layout": "stacked",
+	"description": "A section whose heading, one line and button ease into place as it scrolls into view, one under another at wide width, inside the animated section block. With motion off the content is in place.",
 	"categories": [
 		"voyager-open",
 		"text"
