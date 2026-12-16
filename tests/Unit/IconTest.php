@@ -80,6 +80,66 @@ final class IconTest extends TestCase {
 	}
 
 	/**
+	 * Hostile text, and how esc_attr() and esc_html() return each.
+	 *
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public static function hostile_text(): array {
+		return [
+			'script breakout'      => [ '"><script>alert(1)</script>', '&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;' ],
+			'single-quote handler' => [ "' onmouseover='x", '&#039; onmouseover=&#039;x' ],
+			'javascript url'       => [ 'javascript:alert(1)', 'javascript:alert(1)' ],
+			'5,000 characters'     => [ str_repeat( 'A', 5000 ), str_repeat( 'A', 5000 ) ],
+		];
+	}
+
+	/**
+	 * Hostile values for a URL attribute.
+	 *
+	 * @return array<string, array{string}>
+	 */
+	public static function hostile_urls(): array {
+		return [
+			'script breakout'      => [ '"><script>alert(1)</script>' ],
+			'single-quote handler' => [ "https://example.com/a.jpg' onmouseover='x" ],
+			'double-quote handler' => [ 'https://example.com/a.jpg" onmouseover="x' ],
+			'javascript url'       => [ 'javascript:alert(1)' ],
+			'javascript, cased'    => [ ' JaVaScRiPt:alert(1)' ],
+			'data url'             => [ 'data:text/html,<script>alert(1)</script>' ],
+			'5,000 characters'     => [ 'https://example.com/' . str_repeat( 'a', 5000 ) ],
+		];
+	}
+
+	/**
+	 * The markup holds no script element, no event handler attribute, and no
+	 * address that runs script in an href, src or data-video-src.
+	 *
+	 * @param string $html Server markup.
+	 */
+	private static function assertMarkupIsSafe( string $html ): void {
+		self::assertStringNotContainsString( '<script', strtolower( $html ) );
+		self::assertDoesNotMatchRegularExpression( '/<[^>]*\son\w+\s*=/i', preg_replace( '/"[^"]*"/', '""', $html ) ?? '', 'no event handler attribute' );
+
+		$previous = libxml_use_internal_errors( true );
+		$dom      = new \DOMDocument();
+		$dom->loadHTML( '<?xml encoding="utf-8"?><body>' . $html . '</body>' );
+		libxml_clear_errors();
+		libxml_use_internal_errors( $previous );
+
+		foreach ( $dom->getElementsByTagName( '*' ) as $element ) {
+			self::assertNotSame( 'script', strtolower( $element->tagName ), 'no script element' );
+
+			foreach ( $element->attributes ?? [] as $attribute ) {
+				self::assertStringStartsNotWith( 'on', strtolower( $attribute->name ), 'no event handler attribute: ' . $attribute->name );
+
+				if ( in_array( strtolower( $attribute->name ), [ 'href', 'src', 'data-video-src' ], true ) ) {
+					self::assertDoesNotMatchRegularExpression( '/^\s*(?:javascript|data|vbscript)\s*:/i', $attribute->value, $attribute->name . ' is not a script address' );
+				}
+			}
+		}
+	}
+
+	/**
 	 * @return array<string, array{string}>
 	 */
 	public static function animations(): array {
@@ -184,5 +244,60 @@ final class IconTest extends TestCase {
 	public function test_an_unknown_icon_renders_nothing_and_loads_nothing(): void {
 		$this->assertSame( '', $this->render( [ 'icon' => 'not-an-icon', 'animation' => 'pulse' ] ) );
 		$this->assertSame( [], $GLOBALS['voyager_test_enqueued_styles'] );
+	}
+
+	#[DataProvider( 'hostile_text' )]
+	public function test_a_hostile_label_comes_back_escaped( string $hostile, string $escaped ): void {
+		foreach ( [ '', 'https://example.com/' ] as $link ) {
+			$html = $this->render( [ 'icon' => 'star', 'size' => 48, 'label' => $hostile, 'linkUrl' => $link ] );
+
+			self::assertMarkupIsSafe( $html );
+			$this->assertStringContainsString( 'role="img" aria-label="' . $escaped . '"', $html );
+		}
+	}
+
+	#[DataProvider( 'hostile_urls' )]
+	public function test_a_hostile_link_prints_safe_markup( string $hostile ): void {
+		$html = $this->render( [ 'icon' => 'star', 'size' => 48, 'linkUrl' => $hostile, 'linkTarget' => true ] );
+
+		self::assertMarkupIsSafe( $html );
+		$this->assertStringContainsString( '<svg class="wp-block-voyager-open-icon__svg"', $html, 'the icon still prints' );
+
+		preg_match_all( '/\shref="([^"]*)"/', $html, $found );
+		foreach ( $found[1] as $href ) {
+			$this->assertDoesNotMatchRegularExpression( '/[<>"\']/', $href, 'no raw quote or bracket in a href' );
+		}
+	}
+
+	public function test_a_script_address_prints_the_icon_with_no_link(): void {
+		foreach ( [ 'javascript:alert(1)', ' JaVaScRiPt:alert(1)', 'data:text/html,<script>alert(1)</script>' ] as $hostile ) {
+			$html = $this->render( [ 'icon' => 'star', 'size' => 48, 'linkUrl' => $hostile ] );
+
+			$this->assertStringNotContainsString( '<a ', $html, $hostile );
+			$this->assertStringContainsString( '<svg class="wp-block-voyager-open-icon__svg"', $html, $hostile );
+		}
+	}
+
+	#[DataProvider( 'hostile_text' )]
+	public function test_a_hostile_icon_name_prints_nothing( string $hostile ): void {
+		$this->assertSame( '', $this->render( [ 'icon' => $hostile, 'size' => 48 ] ) );
+		$this->assertSame( '', $this->render( [ 'icon' => $hostile, 'size' => 48, 'linkUrl' => 'https://example.com/' ] ) );
+		$this->assertSame( [], $GLOBALS['voyager_test_enqueued_styles'] );
+	}
+
+	#[DataProvider( 'hostile_text' )]
+	public function test_a_hostile_animation_loads_nothing_and_prints_safe_markup( string $hostile ): void {
+		$html = $this->render( [ 'icon' => 'star', 'size' => 48, 'animation' => $hostile, 'animationTrigger' => $hostile ] );
+
+		self::assertMarkupIsSafe( $html );
+		$this->assertSame( [], $GLOBALS['voyager_test_enqueued_styles'] );
+	}
+
+	public function test_a_hostile_size_is_a_number_inside_the_icons_limits(): void {
+		$html = $this->render( [ 'icon' => 'star', 'size' => '"><script>alert(1)</script>' ] );
+
+		self::assertMarkupIsSafe( $html );
+		$this->assertStringContainsString( 'width="8" height="8"', $html );
+		$this->assertStringContainsString( 'width="512" height="512"', $this->render( [ 'icon' => 'star', 'size' => 999999 ] ) );
 	}
 }
