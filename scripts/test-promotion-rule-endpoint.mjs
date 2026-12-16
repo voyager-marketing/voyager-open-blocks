@@ -124,6 +124,9 @@ test( "the plugin header's Author URI link is not a request", () => {
 	const text = '<?php\n/**\n * a\n * b\n */\nx';
 	assert.equal( withoutHeader( text ).split( '\n' ).length, 6 );
 	assert.equal( withoutHeader( 'no docblock' ), 'no docblock' );
+	// Only the docblock right after the opening tag is the header.
+	const late = "<?php\n$u = 'voyagermark.com';\n/** later */";
+	assert.equal( withoutHeader( late ), late );
 } );
 
 test( 'a host in a file outside what the check reads is left alone', () => {

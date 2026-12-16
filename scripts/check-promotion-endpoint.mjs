@@ -66,7 +66,7 @@ function walk( dir ) {
  * @return {string} The same text with the header comment's lines emptied.
  */
 export function withoutHeader( text ) {
-	const header = text.match( /^[\s\S]*?\/\*\*[\s\S]*?\*\//m );
+	const header = text.match( /^<\?php\s*\/\*\*[\s\S]*?\*\// );
 	if ( ! header ) {
 		return text;
 	}
