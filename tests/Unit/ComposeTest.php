@@ -163,7 +163,7 @@ final class ComposeTest extends TestCase {
 			}
 		}
 
-		$this->assertSame( 12, $seen, 'every section the pack ships has a second layout' );
+		$this->assertSame( 13, $seen, 'every section the pack ships has a second layout' );
 	}
 
 	public function test_a_layout_that_disagrees_with_a_layout_s_own_name_is_refused_naming_both(): void {

@@ -72,6 +72,9 @@ $voyager_open_seed = static function (): void {
 
 	$hub = $upsert( 'voyager-open', 'Voyager Open Blocks', '' );
 
+	// The pack's own placeholder pictures, for the slider's two images.
+	$assets = plugins_url( 'assets/', VOYAGER_OPEN_BLOCKS_FILE );
+
 	$demos = [
 		// The hero in both layouts: image beside text, then text over a background.
 		'hero'            => [ 'Hero', '<!-- wp:pattern {"slug":"voyager-open/hero"} /-->' . "\n\n" . '<!-- wp:pattern {"slug":"voyager-open/hero-cover"} /-->' ],
@@ -111,6 +114,19 @@ $voyager_open_seed = static function (): void {
 					'<!-- wp:voyager-open/icon {"icon":"chat-bubble","size":48,"linkUrl":"/contact/","label":"Contact us"} /-->',
 					'<!-- wp:voyager-open/icon {"icon":"globe","size":48,"linkUrl":"https://example.com/","label":"Company","metadata":{"bindings":{"label":{"source":"voyager/site-data","args":{"key":"company"}},"linkUrl":{"source":"voyager/site-data","args":{"key":"social_x"}}}}} /-->',
 					'</div><!-- /wp:group -->',
+				]
+			),
+		],
+		// The before and after slider on its own, then in both layouts: heading above it, then a caption under it.
+		'comparison-slider' => [
+			'Before and after slider',
+			implode(
+				"\n\n",
+				[
+					'<!-- wp:paragraph --><p>The block on its own. Drag the divider, or focus it and use the arrow keys.</p><!-- /wp:paragraph -->',
+					'<!-- wp:voyager-open/comparison-slider {"align":"wide","beforeImageUrl":"' . $assets . 'placeholders/image-16x9.svg","beforeImageAlt":"The space before the work","afterImageUrl":"' . $assets . 'placeholders/image-4x3.svg","afterImageAlt":"The space after the work"} /-->',
+					'<!-- wp:pattern {"slug":"voyager-open/before-after"} /-->',
+					'<!-- wp:pattern {"slug":"voyager-open/before-after-caption"} /-->',
 				]
 			),
 		],

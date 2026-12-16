@@ -1,0 +1,15 @@
+/**
+ * voyager-open/comparison-slider: editor only.
+ */
+.wp-block-voyager-open-comparison-slider__placeholder {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	padding: 1.5rem;
+	border: 1px dashed currentcolor;
+}
+
+.wp-block-voyager-open-comparison-slider__picker-title {
+	margin: 0 0 0.5rem;
+	font-weight: 600;
+}

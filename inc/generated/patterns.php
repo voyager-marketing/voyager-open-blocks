@@ -20,6 +20,122 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return [
+	'voyager-open/before-after-caption' => [
+		'args' => [
+			'title' => 'Before and after slider with a caption',
+			'description' => 'Two pictures of the same job with a divider to drag between them, the slider first at wide width and one line of caption under it, with one button.',
+			'content' => '<!-- wp:group {"tagName":"section","metadata":{"name":"Before and after"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)"><!-- wp:voyager-open/comparison-slider {"beforeImageUrl":"/voyager-open-blocks-assets/placeholders/image-16x9.svg","beforeImageAlt":"The space before the work","afterImageUrl":"/voyager-open-blocks-assets/placeholders/image-4x3.svg","afterImageAlt":"The space after the work","align":"wide","metadata":{"name":"Slider"}} /-->
+
+<!-- wp:paragraph {"metadata":{"name":"Caption"}} -->
+<p>One line on the job shown: what it was and what was done.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"metadata":{"name":"Buttons"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"name":"Primary button"}} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Ask for a quote</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></section>
+<!-- /wp:group -->
+',
+			'categories' => [ 'voyager-open', 'media' ],
+			'keywords' => [
+				'before and after',
+				'comparison',
+				'slider',
+				'results',
+				'gallery',
+				'transformation',
+				'portfolio',
+				'caption',
+			],
+			'blockTypes' => [],
+			'viewportWidth' => 1280,
+		],
+		'section' => 'before-after',
+		'layout' => 'caption',
+		'copy_rules' => [
+			'Caption' => [
+				'purpose' => 'One line under the pictures about the job shown: what it was and what was done. No result, saving or timeline unless the site owner gave it.',
+				'min' => 20,
+				'max' => 140,
+				'required' => false,
+				'claim' => false,
+			],
+			'Primary button' => [
+				'purpose' => 'The section\'s one action, as what happens when it is pressed, such as Ask for a quote.',
+				'min' => 2,
+				'max' => 24,
+				'required' => false,
+				'claim' => false,
+			],
+		],
+		'bindings' => [],
+	],
+	'voyager-open/before-after' => [
+		'args' => [
+			'title' => 'Before and after slider',
+			'description' => 'Two pictures of the same job with a divider to drag between them: a section heading, one line of intro, the slider at wide width with its Before and After labels, and one button.',
+			'content' => '<!-- wp:group {"tagName":"section","metadata":{"name":"Before and after"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--50)"><!-- wp:group {"metadata":{"name":"Lead"},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"metadata":{"name":"Heading"}} -->
+<h2 class="wp-block-heading">See the difference</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"metadata":{"name":"Intro"}} -->
+<p>Drag the divider, or use the arrow keys, to compare the work before and after.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:voyager-open/comparison-slider {"beforeImageUrl":"/voyager-open-blocks-assets/placeholders/image-16x9.svg","beforeImageAlt":"The space before the work","afterImageUrl":"/voyager-open-blocks-assets/placeholders/image-4x3.svg","afterImageAlt":"The space after the work","align":"wide","metadata":{"name":"Slider"}} /-->
+
+<!-- wp:buttons {"metadata":{"name":"Buttons"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"name":"Primary button"}} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Ask for a quote</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></section>
+<!-- /wp:group -->
+',
+			'categories' => [ 'voyager-open', 'media' ],
+			'keywords' => [
+				'before and after',
+				'comparison',
+				'slider',
+				'results',
+				'gallery',
+				'transformation',
+				'portfolio',
+			],
+			'blockTypes' => [],
+			'viewportWidth' => 1280,
+		],
+		'section' => 'before-after',
+		'layout' => 'stacked',
+		'copy_rules' => [
+			'Heading' => [
+				'purpose' => 'The section\'s h2: what the two pictures show, in a few words, such as See the difference.',
+				'min' => 3,
+				'max' => 60,
+				'required' => true,
+				'claim' => false,
+			],
+			'Intro' => [
+				'purpose' => 'One line on what changed between the two pictures and how to move the divider. No result, saving or timeline unless the site owner gave it.',
+				'min' => 20,
+				'max' => 140,
+				'required' => false,
+				'claim' => false,
+			],
+			'Primary button' => [
+				'purpose' => 'The section\'s one action, as what happens when it is pressed, such as Ask for a quote.',
+				'min' => 2,
+				'max' => 24,
+				'required' => false,
+				'claim' => false,
+			],
+		],
+		'bindings' => [],
+	],
 	'voyager-open/closing-cta-split' => [
 		'args' => [
 			'title' => 'Closing CTA beside an image',

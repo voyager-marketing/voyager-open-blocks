@@ -1,6 +1,99 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'comparison-slider' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'voyager-open/comparison-slider',
+		'version' => '0.1.0',
+		'title' => 'Before and after slider',
+		'category' => 'media',
+		'icon' => 'image-flip-horizontal',
+		'description' => 'Two images of the same scene, one over the other. A divider reveals the before image on one side and the after image on the other. Drag it, or focus it and use the arrow keys.',
+		'keywords' => array(
+			'before',
+			'after',
+			'comparison',
+			'slider',
+			'image',
+			'reveal'
+		),
+		'textdomain' => 'voyager-open-blocks',
+		'attributes' => array(
+			'beforeImageId' => array(
+				'type' => 'number'
+			),
+			'beforeImageUrl' => array(
+				'type' => 'string',
+				'default' => '',
+				'role' => 'content'
+			),
+			'beforeImageAlt' => array(
+				'type' => 'string',
+				'default' => '',
+				'role' => 'content'
+			),
+			'afterImageId' => array(
+				'type' => 'number'
+			),
+			'afterImageUrl' => array(
+				'type' => 'string',
+				'default' => '',
+				'role' => 'content'
+			),
+			'afterImageAlt' => array(
+				'type' => 'string',
+				'default' => '',
+				'role' => 'content'
+			),
+			'initialPosition' => array(
+				'type' => 'number',
+				'default' => 50
+			),
+			'showLabels' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'beforeLabel' => array(
+				'type' => 'string',
+				'default' => 'Before',
+				'role' => 'content'
+			),
+			'afterLabel' => array(
+				'type' => 'string',
+				'default' => 'After',
+				'role' => 'content'
+			),
+			'autoPlay' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'spacing' => array(
+				'margin' => true
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'beforeImageUrl' => 'https://example.com/before.jpg',
+				'beforeImageAlt' => 'The room before the work',
+				'afterImageUrl' => 'https://example.com/after.jpg',
+				'afterImageAlt' => 'The room after the work'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
 	'contact-details' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

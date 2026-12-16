@@ -9,7 +9,7 @@
 		"collectedAt": "1970-01-01T00:00:00Z",
 		"collector": "fixture",
 		"collectorVersion": "scripts/lib/pack-blocks.mjs",
-		"sourceHash": "sha256:15d0ddc27185c4bb7c309744a40eef65e2e274654dfc0c761670b20e57812345",
+		"sourceHash": "sha256:2bf33cbec809d773b2f49e7b6af51503657cf8d2aa0fb6c998054d3b25117f53",
 		"partial": true
 	},
 	"warnings": [
@@ -65,6 +65,76 @@
 	],
 	"blocks": {
 		"types": [
+			{
+				"name": "voyager-open/comparison-slider",
+				"apiVersion": 3,
+				"title": "Before and after slider",
+				"category": "media",
+				"attributes": {
+					"beforeImageId": {
+						"type": "number"
+					},
+					"beforeImageUrl": {
+						"type": "string",
+						"default": "",
+						"role": "content"
+					},
+					"beforeImageAlt": {
+						"type": "string",
+						"default": "",
+						"role": "content"
+					},
+					"afterImageId": {
+						"type": "number"
+					},
+					"afterImageUrl": {
+						"type": "string",
+						"default": "",
+						"role": "content"
+					},
+					"afterImageAlt": {
+						"type": "string",
+						"default": "",
+						"role": "content"
+					},
+					"initialPosition": {
+						"type": "number",
+						"default": 50
+					},
+					"showLabels": {
+						"type": "boolean",
+						"default": true
+					},
+					"beforeLabel": {
+						"type": "string",
+						"default": "Before",
+						"role": "content"
+					},
+					"afterLabel": {
+						"type": "string",
+						"default": "After",
+						"role": "content"
+					},
+					"autoPlay": {
+						"type": "boolean",
+						"default": false
+					}
+				},
+				"supports": {
+					"html": false,
+					"anchor": true,
+					"align": [
+						"wide",
+						"full"
+					],
+					"spacing": {
+						"margin": true
+					}
+				},
+				"source": "plugin",
+				"parent": null,
+				"ancestor": null
+			},
 			{
 				"name": "voyager-open/contact-details",
 				"apiVersion": 3,
