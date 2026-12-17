@@ -119,7 +119,7 @@ If your site needs a visitor's consent before such a request, use a video file o
 
 == Installation ==
 
-1. In wp-admin, go to Plugins > Add New Plugin, search for "Voyager Open Blocks", choose Install Now, then Activate. If the plugin is not listed yet, choose Upload Plugin and pick the zip from the release linked below.
+1. In wp-admin, go to Plugins > Add New Plugin, search for "Voyager Open Blocks", choose Install Now, then Activate.
 2. Enter your business details under Settings > Site Data, so the sections have values to show. Until you do, they show placeholder text.
 3. In the block editor, open the inserter, choose Patterns, then the "Business sections (Open Blocks)" category.
 
@@ -163,13 +163,13 @@ Yes. With the WordPress MCP Adapter on your site, the abilities appear as MCP to
 
 No. The plugin makes no AI calls. Its only external requests are the ones the video lightbox block makes to YouTube or Vimeo after a visitor presses play. An agent you run calls its abilities, with the permissions of the user it signs in as.
 
-= Does it need the voyager-blocks plugin? =
+= Does it need another plugin? =
 
-No. The pack registers its own block, binding sources and patterns, and works on any site running WordPress 6.9 or later.
+No. The pack registers its own blocks, binding sources and patterns, and works on any site running WordPress 6.9 or later.
 
-= What happens when voyager-blocks is active? =
+= What if another plugin registers the same binding sources? =
 
-The two binding sources keep the names they have in voyager-blocks, so content written for either plugin resolves on both. voyager-blocks registers them first, and this plugin stands aside. `get-catalog` and `bind` then use the owning plugin's fields, read from its `voyager_binding_sources` definition.
+The pack registers `voyager/site-data` and `voyager/post-meta-text` only when no other plugin has. When one has, this plugin stands aside, so nothing is registered twice. `get-catalog` and `bind` then use the owning plugin's fields, read from its `voyager_binding_sources` definition.
 
 = Who can use the abilities? =
 
