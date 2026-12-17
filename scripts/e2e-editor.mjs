@@ -1193,8 +1193,8 @@ async function checkPaste() {
 		item.name.startsWith( 'voyager-open/' )
 	);
 	expect(
-		'e the pack registers twenty-four patterns',
-		ours.length === 24,
+		'e the pack registers thirty patterns',
+		ours.length === 30,
 		ours.map( ( item ) => item.name ).join( ', ' )
 	);
 
