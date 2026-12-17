@@ -6,7 +6,9 @@
  * edit_post capability for it" in scope. This test calls the permission
  * callback of every ability the pack registers, as WordPress gets it on
  * wp_abilities_api_init, for four users and a set of inputs, and compares
- * each answer with the rule the ability keeps in RULES.
+ * each answer with the rule the ability keeps in RULES. The fourth user,
+ * admin, holds every capability for every ID, so only a callback's own check
+ * can refuse a post_id that is missing, 0 or negative.
  *
  * The abilities are read from inc/abilities/*.php twice: by loading every
  * file and calling every register_*() function in the abilities' namespace,
@@ -206,7 +208,7 @@ final class AbilityPermissionsTest extends TestCase {
 		$out = [];
 
 		foreach ( self::files() as $file ) {
-			preg_match_all( '#\bwp_register_ability\(\s*CATEGORY\s*\.\s*\'/([a-z0-9-]+)\'#', (string) file_get_contents( $file ), $matches );
+			preg_match_all( '#\bwp_register_ability\(\s*(?:CATEGORY\s*\.\s*\'/|\'voyager-open-blocks/)([a-z0-9-]+)\'#', (string) file_get_contents( $file ), $matches );
 			foreach ( $matches[1] as $name ) {
 				$out[] = self::PREFIX . $name;
 			}
@@ -392,8 +394,8 @@ final class AbilityPermissionsTest extends TestCase {
 			'find-posts allows everyone'            => [ 'voyager-open-blocks/find-posts', static fn (): bool => true ],
 			// A post-scoped ability that checks edit_posts and not the post.
 			'bind checks edit_posts only'           => [ 'voyager-open-blocks/bind', static fn (): bool => current_user_can( 'edit_posts' ) ],
-			// can_edit_post without its post_id > 0 check: only admin shows it.
-			'audit checks post_id 0 with WordPress' => [
+			// can_edit_post without its post_id > 0 check: only the admin user, who may edit any ID, shows it.
+			'audit drops the post_id > 0 check'     => [
 				'voyager-open-blocks/audit',
 				static fn ( mixed $input = null ): bool => current_user_can( 'edit_post', Cast\to_int( is_array( $input ) ? ( $input['post_id'] ?? 0 ) : 0 ) ),
 			],
@@ -428,6 +430,7 @@ final class AbilityPermissionsTest extends TestCase {
 
 		$callbacks = self::registered();
 		unset( $callbacks['voyager-open-blocks/insert'] );
+		$this->assertNotSame( $names, array_keys( $callbacks ), 'The comparison test_every_ability_keeps_its_permission_rule makes fails when a named ability is not registered.' );
 		$this->assertSame( [ 'voyager-open-blocks/insert' ], array_values( array_diff( $names, array_keys( $callbacks ) ) ), 'An ability named in source but missing from the registered set is found.' );
 	}
 }
