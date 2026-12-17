@@ -30,6 +30,17 @@ if ( ! function_exists( 'esc_attr' ) ) {
 	}
 }
 
+if ( ! function_exists( 'absint' ) ) {
+	/**
+	 * As core's absint() (wp-includes/load.php): the absolute integer value.
+	 *
+	 * @param mixed $maybeint The value.
+	 */
+	function absint( $maybeint ): int {
+		return abs( (int) $maybeint );
+	}
+}
+
 if ( ! function_exists( 'sanitize_html_class' ) ) {
 	/**
 	 * As core's sanitize_html_class() (wp-includes/formatting.php): percent
