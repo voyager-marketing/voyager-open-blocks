@@ -32,9 +32,9 @@ $voyager_open_cs_position = max( 0, min( 100, (int) round( (float) ( $attributes
 $voyager_open_cs_autoplay = ! empty( $attributes['autoPlay'] );
 
 printf(
-	'<div %1$s><div class="wp-block-voyager-open-comparison-slider__stage" style="--voyager-open-position:%2$s"%3$s>',
+	'<div %1$s><div class="wp-block-voyager-open-comparison-slider__stage" style="--voyager-open-position:%2$d"%3$s>',
 	get_block_wrapper_attributes(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core escapes wrapper attributes.
-	esc_attr( (string) $voyager_open_cs_position ),
+	absint( $voyager_open_cs_position ),
 	$voyager_open_cs_autoplay ? ' data-autoplay="true"' : ''
 );
 
@@ -51,8 +51,8 @@ printf(
 );
 
 printf(
-	'<input class="wp-block-voyager-open-comparison-slider__range" type="range" min="0" max="100" step="1" value="%1$s" aria-label="%2$s" />',
-	esc_attr( (string) $voyager_open_cs_position ),
+	'<input class="wp-block-voyager-open-comparison-slider__range" type="range" min="0" max="100" step="1" value="%1$d" aria-label="%2$s" />',
+	absint( $voyager_open_cs_position ),
 	esc_attr( __( 'Comparison position', 'voyager-open-blocks' ) )
 );
 

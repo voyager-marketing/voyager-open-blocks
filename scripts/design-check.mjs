@@ -818,10 +818,11 @@ function installInPage( prefix ) {
 		};
 
 		// Inside a cover, whatever is under it: the cover sets its own colours.
-		// So does the comparison slider's label, a chip the block paints in
-		// the theme's contrast and base colours whatever the section's style.
+		// The comparison slider's stage counts too: its Before and After
+		// labels are badges over the images, painted in their own colours,
+		// so no section style reaches them.
 		const onCover = !! el.closest(
-			'.wp-block-cover, .wp-block-cover-image, .wp-block-voyager-open-comparison-slider__label'
+			'.wp-block-cover, .wp-block-cover-image, .wp-block-voyager-open-comparison-slider__stage'
 		);
 		const raw = window.getComputedStyle( el ).color;
 		const colour = rgba( raw );
@@ -3772,8 +3773,9 @@ async function checkTheme( ctx, entry ) {
 		// a cover is not painted from the map: the cover sets its own overlay
 		// and text colours, and the colours of a button on it, so the planted
 		// map cannot reach it, and the planted covers in checkCovers() are
-		// its controls. The comparison slider's labels are counted with the
-		// covers for the same reason: the block paints them, not the map.
+		// its controls. The slider's labels are the same case: badges over
+		// the images in their own colours (onCover above), measured by the
+		// gate like every pair but out of the planted map's reach.
 		const rest = seen.contrast.filter(
 			( r ) => r.state === 'rest' && ! r.onCover
 		);
