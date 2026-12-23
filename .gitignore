@@ -11,4 +11,4 @@ site.context.json
 .claude/settings.local.json
 
 # npm run screenshots writes these; CI uploads them as an artifact.
-.wordpress-org/*.png
+.wordpress-org/screenshot-*.png
