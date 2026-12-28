@@ -1,7 +1,7 @@
 name: E2E
 
 # The pack in a real WordPress (Playground) and a real block editor (headless
-# Chrome). Seven jobs:
+# Chrome). Eight jobs:
 #
 # - rest: boots the dev site (npm run dev) in the background, collects its
 #   site context with Wesper over REST, and runs npm run e2e against it: the
@@ -44,11 +44,19 @@ name: E2E
 #   and assets/icons.json deleted from the copy, and checks that every pattern
 #   registers with the same content and an icon still renders, read from
 #   inc/generated/. Not a required check.
+# - e2e: the job named "E2E", and the one main can require. It passes only
+#   when rest, editor, themes and every contrast and usage-index row passed,
+#   whatever the matrix rows are called. schema and generated-arrays are not
+#   in it.
 #
 # Job logs are not always at hand, so every failed assertion is also an error
 # annotation named after it, with what it saw.
+#
+# It runs on merge_group too: the merge queue waits for every required check
+# on the queued group.
 
 on:
+  merge_group:
   pull_request:
   push:
     branches: [main]
@@ -311,3 +319,19 @@ jobs:
 
       - name: Every pattern and icon from inc/generated/, with the source files deleted from a copy
         run: npm run check:generated-arrays
+
+  e2e:
+    name: E2E
+    needs: [rest, editor, themes, contrast, usage-index]
+    # always(): GitHub counts a job that was skipped as passed.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job above passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          bad=$(jq -r '. as $needs | [keys[] | select($needs[.].result != "success") | . + ": " + $needs[.].result] | join(", ")' <<<"$RESULTS")
+          if [ -n "$bad" ]; then echo "::error title=E2E::$bad"; exit 1; fi
+          echo "ok   $(jq -r 'keys | join(", ")' <<<"$RESULTS")"

@@ -11,8 +11,12 @@ name: Plugin Check
 #
 # Job logs are not always at hand, so every finding is also an annotation
 # with its file, line and code, and the job summary lists them all.
+#
+# It runs on merge_group too, so main can require it: the merge queue waits for
+# every required check on the queued group.
 
 on:
+  merge_group:
   pull_request:
   push:
     branches: [main]
